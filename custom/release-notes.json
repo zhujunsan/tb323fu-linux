@@ -1,12 +1,15 @@
 {
-  "version": "0.6.1",
-  "upstream_kernel": "t66",
+  "version": "0.6.2",
+  "upstream_kernel": "t67",
   "changes": [
-    "同步到上游 kernel-t66，新增 BH201 microSD retimer 支持，默认 100 MHz。Linux 根分区在内置存储时，可向 `/sys/module/sd_retimer_o2/parameters/calibrate` 写入 `1`。下次插卡时会尝试校准，成功后可运行在 202 MHz。",
-    "保留 TUN 策略路由、RTC 恢复、DP 音频和 Magic Mouse 支持。"
+    "同步到 t67 后的上游 `dda44cb`。t67 提高了 GPU 在 826–1000 MHz 档位的 DDR 带宽请求，上游报告在 902 MHz 的 Heaven 测试中帧率提高约 12%，功耗增加约 4%。",
+    "合入 t67 标签之后的 DisplayPort 修复。0155 通过工作队列重放热插拔状态，0228 在退出 DP 模式时报告断开，处理休眠期间拔线后恢复卡顿的问题。",
+    "源码同步了 USB-C 端口切换的 libgpiod 依赖和传感器代理的重试机制。使用这些改动需更新对应发行版的 platform 文件。",
+    "保留 28 个定制补丁，以及 TUN 策略路由、RTC 恢复、DP 音频和 Magic Mouse 支持。"
   ],
   "known_issues": [
-    "校准开关重启后恢复默认值。当前镜像使用内置内核命令行，Linux 根分区在 microSD 上时无法启用校准。上游用两张卡验证过 202 MHz 校准。"
+    "microSD 默认 100 MHz。Linux 根分区在 microSD 上时，当前发布镜像仍无法开启可选的 202 MHz 校准。",
+    "上游仍记录了部分 MST 显示器首次连接或重插时的链路训练问题。"
   ],
-  "device_validation": "本版的平板启动、休眠和外设尚未实测。"
+  "device_validation": "本版的平板启动、休眠恢复、DisplayPort 热插拔和 GPU 功耗尚未实测。"
 }

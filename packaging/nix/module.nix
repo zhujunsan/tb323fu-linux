@@ -14,7 +14,7 @@ let
   settings = pk.tb323fu-settings;
   extension = pk.tb323fu-helper-gnome;
   # tools the platform scripts and the helper call through PATH
-  toolPath = with pkgs; [ coreutils gnugrep gnused gawk findutils util-linux procps kmod bluez alsa-utils systemd gzip busybox ];
+  toolPath = with pkgs; [ coreutils gnugrep gnused gawk findutils util-linux procps kmod bluez alsa-utils systemd gzip busybox libgpiod ];
   # the [Install] sections of packaged units are ignored by NixOS: the same targets here
   platformUnits = {
     tb323fu-gen-ids = "sysinit.target";
@@ -99,6 +99,9 @@ in {
       # udev RUN+= helpers (usb-port, audio-defaults) get udev's PATH
       services.udev.path = toolPath ++ [ platform ];
       systemd.packages = [ platform ];
+      # systemd-sleep runs hooks only from /etc/systemd/system-sleep here
+      environment.etc."systemd/system-sleep/tb323fu-sensors".source =
+        "${platform}/lib/systemd/system-sleep/tb323fu-sensors";
       environment.systemPackages = [ platform pkgs.ladspaPlugins ];
       # the firmware leaves the SoC watchdog running; the initramfs feeds it until
       # the hand-over, from then on systemd does (tb323fu-watchdog.conf elsewhere)
@@ -171,6 +174,12 @@ in {
       };
       # iio-sensor-proxy with its libssc backend (81-tb323fu-sensors.rules starts it)
       hardware.sensor.iio.enable = true;
+      # the sleep hook restarts the proxy while clients stay connected: they claim again at once
+      hardware.sensor.iio.package = lib.mkDefault (pkgs.iio-sensor-proxy.overrideAttrs (o: {
+        patches = (o.patches or [ ]) ++ [
+          "${self}/rootfs/patches/iio-sensor-proxy/0001-start-sensors-claimed-before-they-were-opened.patch"
+        ];
+      }));
       systemd.services.iio-sensor-proxy.serviceConfig.TimeoutStopSec = 3;
     })
     (lib.mkIf cfg.helper.enable {

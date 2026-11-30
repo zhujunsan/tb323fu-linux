@@ -1,6 +1,20 @@
 # san-flavored kernel versions
 
-## 0.6.1 (2026-11-26, pending)
+## 0.6.2 (2026-11-30)
+
+Updates to upstream [`dda44cb`](https://github.com/joonhoekim/tb323fu-linux/commit/dda44cb20d8a1ac41e7a465b6f276e1d08e85fb0),
+with 214 upstream patches and 28 custom patches on Linux v7.3. The kernel
+retains the [t67](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t67)
+compatibility suffix. Patch 0227 raises GPU DDR bandwidth votes at 826–1000 MHz.
+The source also includes the post-t67 DisplayPort hotplug fixes (0155 and 0228)
+for resume after unplugging a display during suspend.
+
+The source incorporates USB-C routing dependencies and sensor-proxy restart
+fixes in the platform packages and rootfs builders. Install the updated platform
+files for those userspace changes. BH201 microSD calibration remains opt-in.
+Autofocus stays at 0.2.0. Device validation is pending.
+
+## 0.6.1 (2026-11-26)
 
 Updates to [kernel-t66](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t66)
 (`2954bc8`), with 212 upstream patches and 28 custom kernel patches on Linux v7.3.
@@ -10,8 +24,9 @@ static cap (0223). The slot runs at 100 MHz by default. Set
 reports tests on two cards. Device validation of this san-flavored build is pending.
 
 The TUN routing, RTC restore, DP-audio and Magic Mouse support continue to ship.
-Libcamera autofocus stays at 0.2.0. The last successful san-flavored kernel CI
-run was for [0.6.0 / t65](https://github.com/zhujunsan/tb323fu-linux/actions/runs/45545371901).
+Libcamera autofocus stays at 0.2.0. The
+[published t66 build](https://github.com/zhujunsan/tb323fu-linux/releases/tag/san-v0.6.1-t66-gd2b5402b49de)
+passed [kernel CI](https://github.com/zhujunsan/tb323fu-linux/actions/runs/45746055433).
 
 ## 0.6.0 (2026-11-25, testing)
 

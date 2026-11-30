@@ -1,5 +1,5 @@
 {
-  "version": "0.6.1",
-  "upstream_kernel": "t66",
+  "version": "0.6.2",
+  "upstream_kernel": "t67",
   "libcamera_version": "0.2.0"
 }
