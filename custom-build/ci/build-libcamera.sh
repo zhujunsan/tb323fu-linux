@@ -20,7 +20,7 @@ cp "$LIBCAMERA_SAN_WORK"/*.dsc "$LIBCAMERA_SAN_WORK"/*.debian.tar.xz \
    "$LIBCAMERA_SAN_WORK"/*.orig.tar.gz "$output/"
 cp "$repo/custom/libcamera/"libcamera-af-{install,check}.sh "$output/"
 cp "$repo/custom/libcamera/README.md" "$repo/custom/libcamera/source-lock.json" "$output/"
-cp "$repo/custom/version.json" "$output/custom-version.json"
+cp "$repo/custom/libcamera/version.json" "$output/libcamera-version.json"
 cp "$repo/LICENSES/GPL-3.0-or-later.txt" "$repo/LICENSES/LGPL-2.1-or-later.txt" "$output/"
 git -c safe.directory="$repo" -C "$repo" rev-parse HEAD > "$output/project-commit.txt"
 (cd "$output" && sha256sum -- * > SHA256SUMS)

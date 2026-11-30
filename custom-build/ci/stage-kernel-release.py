@@ -44,7 +44,7 @@ def render_notes(repo, version, notes, assets, repository, source, run_id, previ
     template = Template((repo / 'custom-build/ci/kernel-release-notes.md').read_text())
     return template.substitute(
         version=version['version'], upstream_kernel=version['upstream_kernel'],
-        libcamera_version=version['libcamera_version'],
+        libcamera_version=read_json(repo / 'custom/libcamera/version.json')['version'],
         changes='\n'.join(f'- {item}' for item in notes['changes']),
         known_issues='\n'.join(f'- {item}' for item in notes['known_issues']),
         device_validation=notes['device_validation'],

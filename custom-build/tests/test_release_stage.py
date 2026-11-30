@@ -15,7 +15,7 @@ spec.loader.exec_module(release)
 
 
 class KernelReleaseTest(unittest.TestCase):
-    version = {'version': '0.6.1', 'upstream_kernel': 't66', 'libcamera_version': '0.2.0'}
+    version = {'version': '0.6.1', 'upstream_kernel': 't66'}
     source = 'a' * 40
     previous = 'b' * 40
     canonical = 'san-v0.6.1-t66'
@@ -27,6 +27,8 @@ class KernelReleaseTest(unittest.TestCase):
         self.repo = Path(directory.name)
         (self.repo / 'custom/manifests').mkdir(parents=True)
         (self.repo / 'custom/version.json').write_text(json.dumps(self.version))
+        (self.repo / 'custom/libcamera').mkdir()
+        (self.repo / 'custom/libcamera/version.json').write_text(json.dumps({'version': '0.2.0'}))
         self.notes = self.repo / 'custom/release-notes.json'
         self.notes.write_text(json.dumps({
             **self.version, 'changes': ['Kernel changes'], 'known_issues': ['Known issue'],
@@ -84,7 +86,7 @@ class KernelReleaseTest(unittest.TestCase):
             self.releases[tag] = self.draft(tag)
         if '--notes-file' in options:
             body = Path(options[options.index('--notes-file') + 1]).read_text()
-            for expected in ('版本要点', '验证与已知限制', 'Device validation pending', 'Known issue', '构建与源码'):
+            for expected in ('版本要点', '验证与已知限制', 'Device validation pending', 'Known issue', '构建与源码', '`0.2.0`'):
                 self.assertIn(expected, body)
             self.assertNotIn('下载、安装与回退', body)
         if action == 'upload':

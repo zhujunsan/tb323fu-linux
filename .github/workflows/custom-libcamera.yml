@@ -3,7 +3,11 @@ name: san-flavored autofocus
 on:
   push:
     branches: [san-flavored]
-    paths: ['custom/libcamera/**', 'custom/version.json', 'custom-build/ci/build-libcamera.sh', 'custom-build/scripts/audit-libcamera.py', '.github/workflows/custom-libcamera.yml']
+    paths:
+      - 'custom/libcamera/**'
+      - 'custom-build/ci/build-libcamera.sh'
+      - 'custom-build/scripts/audit-libcamera.py'
+      - '.github/workflows/custom-libcamera.yml'
   workflow_dispatch:
 permissions:
   contents: read

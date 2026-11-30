@@ -96,7 +96,7 @@ and suspend/resume fixes, built-in dwc3 glue, and the Iris restricted-IOVA fix.
 The kernel identity ends in `-tb323fu-t61`, preserving stock helper comparisons.
 
 Autofocus remains package `0.7.0-1ubuntu2+san0.2.0`; its code and ABI did not
-change. `custom/version.json` records its component version independently.
+change. Autofocus has its own version in `custom/libcamera/version.json`.
 Existing autofocus installations need no package change for this kernel update.
 See [the sync report](UPSTREAM-SYNC-2026-11-08.md) for scope and release delivery.
 
