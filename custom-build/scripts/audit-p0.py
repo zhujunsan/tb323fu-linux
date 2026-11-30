@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
-import tarfile
+import sys
 import tempfile
 import urllib.error
 import urllib.request
@@ -32,19 +32,19 @@ def download_files(repo, commit, paths):
     if not remaining:
         return files
 
-    # Fetch the same pinned revision in one request when raw file requests are throttled.
-    with urllib.request.urlopen(
-        f'https://codeload.github.com/{repo}/tar.gz/{commit}', timeout=90
-    ) as response, tarfile.open(fileobj=response, mode='r|gz') as archive:
-        for entry in archive:
-            path = entry.name.partition('/')[2]
-            if path in remaining and entry.isfile():
-                with archive.extractfile(entry) as file:
-                    files[path] = file.read()
-                remaining.remove(path)
-                if not remaining:
-                    return files
-    raise SystemExit(f'Missing files in {repo}@{commit}: {", ".join(sorted(remaining))}')
+    # The archive endpoint can be throttled too. Fetch the same pinned commit
+    # over Git, as the kernel build does, and read blobs without a checkout.
+    print(f'Raw GitHub downloads throttled for {repo}; fetching {commit} with Git',
+          file=sys.stderr, flush=True)
+    with tempfile.TemporaryDirectory(prefix='tb323fu-audit-source-') as source:
+        subprocess.run(['git', 'init', '--quiet', '--bare'], cwd=source, check=True)
+        subprocess.run(['git', 'fetch', '--quiet', '--depth=1', '--no-tags',
+                        f'https://github.com/{repo}.git', commit],
+                       cwd=source, check=True, timeout=300)
+        for path in sorted(remaining):
+            files[path] = subprocess.check_output(
+                ['git', 'cat-file', 'blob', f'{commit}:{path}'], cwd=source)
+    return files
 
 
 def run(*args, cwd):
