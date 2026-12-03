@@ -63,10 +63,15 @@ def main():
         candidates = []
         paths = set()
         source = LOCK['downstream']
-        downstream_files = download_files(source['repository'], source['commit'],
-                                          [candidate['path'] for candidate in LOCK['candidates']])
+        sources = {}
         for candidate in LOCK['candidates']:
-            data = downstream_files[candidate['path']]
+            commit = candidate.get('source_commit', source['commit'])
+            sources.setdefault(commit, []).append(candidate['path'])
+        downstream_files = {commit: download_files(source['repository'], commit, paths)
+                            for commit, paths in sources.items()}
+        for candidate in LOCK['candidates']:
+            commit = candidate.get('source_commit', source['commit'])
+            data = downstream_files[commit][candidate['path']]
             if hashlib.sha256(data).hexdigest() != candidate['sha256']:
                 raise SystemExit(f"Checksum mismatch: {candidate['path']}")
             patch = root / Path(candidate['path']).name

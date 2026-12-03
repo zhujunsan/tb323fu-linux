@@ -7,8 +7,8 @@ Never merge the downstream repository wholesale or rewrite existing history.
 
 - `custom/manifests/sources.json`: exact project/Linux/downstream identities,
   upstream patch hashes and P0 candidate/import status.
-- `custom/patches/series`: the complete pinned y16 28-patch stack, in downstream
-  order, enabled for testing. The previous batch contained five patches.
+- `custom/patches/series`: the pinned y16 stack in order, followed by the
+  selected y28 fixes. The manifest pins the original source revision for each batch.
 - `custom/version.json`: independent custom semantic version and upstream tNN
   compatibility identity; see `CUSTOM-CHANGELOG.md` for update semantics.
 - `custom/config/`: integration fragments, starting with Ubuntu security.

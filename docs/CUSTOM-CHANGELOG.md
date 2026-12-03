@@ -1,5 +1,21 @@
 # san-flavored kernel versions
 
+## 0.7.0 (2026-12-03)
+
+Updates to [kernel-t70](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t70)
+(`1ae3b92`), with 216 upstream and 31 custom patches on Linux v7.3.
+Patch 0229 fixes intermittent internal-display stalls with the dual DSI links.
+Patch 0230 fixes an early boot hang that upstream reproduced on ROW ZUI
+18.0.12.187 and China-market ZUXOS 2.0.12.043.
+
+Downstream patch 1064 tears down the Iris video decoder's firmware and hardware
+state after core initialization fails so another open can try again. Patches
+1070 and 1071 add experimental double-tap-to-wake for the Novatek touch and
+panel. The feature is off by default. Write `1` to
+`/sys/bus/spi/devices/spi0.0/dt2w` as root to enable it at the next screen-off,
+or `0` to disable it. GNOME wake behavior, suspend, standby power and real
+decoder recovery still need tablet validation.
+
 ## 0.6.2 (2026-11-30)
 
 Updates to upstream [`dda44cb`](https://github.com/joonhoekim/tb323fu-linux/commit/dda44cb20d8a1ac41e7a465b6f276e1d08e85fb0),

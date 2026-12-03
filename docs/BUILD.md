@@ -20,7 +20,7 @@ bash custom-build/ci/install-deps.sh
 bash custom-build/scripts/build-kernel.sh san-flavored
 # Optional: investigate our toolchain against the original upstream tree.
 bash custom-build/scripts/build-kernel.sh baseline
-# Separate fresh directory per selection; all 28 are enabled by default.
+# Separate fresh directory per selection. The default builds the complete custom stack.
 BUILD_WORK=/absolute/path/gpu-only PATCH_IDS=1046,1047,1048 bash custom-build/scripts/build-kernel.sh san-flavored
 BUILD_WORK=/absolute/path/video-only PATCH_IDS=1052 bash custom-build/scripts/build-kernel.sh san-flavored
 ```
@@ -54,7 +54,8 @@ baseline already passed our initial toolchain validation; upstream releases can
 also be used as control artifacts after recording their source/config versions.
 Do not assume the latest release represents current upstream main. Use the local
 `baseline` build above for toolchain changes or regression investigations.
-The default batch enables all 28 pinned y16 patches. The separate y17 initramfs
+The default batch enables all 28 pinned y16 patches and the three selected y28
+patches. Double-tap-to-wake is available as an opt-in runtime feature. The y17 initramfs
 fsck behavior is not part of this kernel patch stack. The deep system-domain
 power-off parameter remains disabled by default. Actual power/throughput impact
 is unmeasured. To reproduce the old five-patch selection, set
