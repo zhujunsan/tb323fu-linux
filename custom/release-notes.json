@@ -1,15 +1,14 @@
 {
-  "version": "0.7.0",
-  "upstream_kernel": "t70",
+  "version": "0.8.0",
+  "upstream_kernel": "t71",
   "changes": [
-    "合入 t69 的 0229，修复内屏双 DSI 重复提交导致的偶发卡顿。沿用上一版已合入的 DisplayPort 休眠恢复修复。",
-    "合入 t70 的 0230，修复部分 Android 固件上的 Linux 启动挂起。上游在国行 ZUXOS 2.0.12.043 和国际版 ZUI 18.0.12.187 上报告启动成功。",
-    "加入下游 1064。Iris 硬解初始化超时时释放固件、队列和硬件状态，便于后续重新打开解码器。",
-    "加入实验性双击亮屏（1070–1071），默认关闭。试用时运行 `echo 1 | sudo tee /sys/bus/spi/devices/spi0.0/dt2w`，写入 `0` 可关闭，下次息屏时生效。"
+    "合入上游 t71。双击亮屏改用上游 0247–0248，默认关闭。新版 Open Device Helper 可在「显示」页开启，已有脚本可改用 `/sys/bus/spi/devices/spi0.0/power/wakeup`，写入 `enabled` 或 `disabled`。",
+    "合入上游保护套开合休眠与唤醒、双马达触觉反馈更新、Gunyah 看门狗和实验性虚拟机支持。",
+    "Waydroid 和 Mihomo TUN 共用上游内核配置提供的 IPv4/IPv6 策略路由。保留 Iris 硬解初始化超时恢复补丁 1064。"
   ],
   "known_issues": [
-    "双击亮屏仍需在 GNOME 上实测息屏、系统休眠和待机功耗。Iris 超时恢复也尚待实机验证。",
-    "使用 microSD 作为 Linux 根分区时，发布镜像仍无法开启可选的 202 MHz 校准。部分 MST 显示器仍可能遇到链路训练问题。"
+    "双击亮屏的息屏唤醒和待机功耗、保护套唤醒及 Iris 超时恢复尚待实机验证。",
+    "以 microSD 为根分区时，发布镜像仍无法开启可选的 202 MHz 校准。部分 MST 显示器仍可能遇到链路训练问题。"
   ],
-  "device_validation": "本版的平板启动、休眠恢复和外设尚未实测。上游的固件验证独立于本版构建。"
+  "device_validation": "本版的平板启动、休眠恢复和外设尚未实测。"
 }

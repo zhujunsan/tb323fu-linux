@@ -51,7 +51,8 @@ without its coupling to Ubuntu, GNOME and apt.
   - **Battery:** charge limit and recharge gap, Bypass Charging (Charge Current method keeps the charger at full power,
     Charge Limit lets it drop to 5 V), Restart Stalled Charging, "charge to 100 % by" a time and weekdays, battery and
     charger state.
-  - **Display:** refresh policy, idle timing presets or custom times, panel heat protection.
+  - **Display:** refresh policy, idle timing presets or custom times, panel heat protection, double tap to wake
+    (kernels with the gesture).
   - **Performance:** profile (power-saver / balanced / performance) with CPU and GPU limits, low-latency Wi-Fi, thermal
     profile, CPU boost, compressed swap ([zram](after-install.md#swap-zram)), temperatures, Graphics Drivers
     ([Mesa](#graphics-drivers-mesa)).
@@ -171,7 +172,8 @@ helper; Go Back…).
 ## Graphics drivers (Mesa)
 
 The project's Mesa build for the Adreno 840, Turnip (Vulkan) and rusticl (OpenCL), comes from the same GitHub Releases,
-tagged `mesa-<date>`, as a binary release only. It is installed under `/var/lib/tb323fu/mesa/` next to the
+tagged `mesa-<date>`. Its source is [mesa-a8xx](https://github.com/joonhoekim/mesa-a8xx): patches on upstream Mesa
+and a build script, tagged with the release's name from `mesa-2026.12.07` on. It is installed under `/var/lib/tb323fu/mesa/` next to the
 distribution's Mesa, which stays installed and is what every application uses while the channel is off. One build serves
 every distribution (LLVM linked in; needs glibc 2.38 or newer). GL, including the desktop itself, still comes from the
 distribution.
@@ -181,6 +183,11 @@ distribution.
 shells through `/etc/profile.d/tb323fu-mesa.sh`; applications started after the next login use it. A version switched on
 is **on trial**: without **Keep**, the third start switches back to the distribution's Mesa (and says which version
 failed). **Rollback** goes back to the previously installed version.
+
+**On NixOS** the release under `/var/lib/tb323fu/mesa` cannot load (its libraries are looked up in `/usr/lib`), so
+the channel does nothing there. Use the flake instead: `services.tb323fu.mesa.enable = true;` sets the same loader
+variables to the package `tb323fu-mesa`, the same release binaries with their library paths set for NixOS. The
+version is the one the flake pins; `nix flake update tb323fu-linux` and a rebuild move to a newer one.
 
 **One command** with either driver, whatever the session setting: `tb323fu-mesa run COMMAND` (the port's) and
 `tb323fu-mesa distro COMMAND` (the distribution's), for comparing or for one application that misbehaves.

@@ -61,7 +61,6 @@ fragments=(arch/arm64/configs/kaanapali-oneplus-infiniti_defconfig)
 for f in baldur baldur-display baldur-netfilter baldur-extra; do fragments+=("$repo/kernel/config/$f.fragment"); done
 [ "$profile" != san-flavored ] || fragments+=(
   "$repo/custom/config/ubuntu-security.fragment"
-  "$repo/custom/config/tun-policy-routing.fragment"
   "$repo/custom/config/owner-devices.fragment"
 )
 scripts/kconfig/merge_config.sh -m -O "$kout" "$kout/.config" "${fragments[@]}"

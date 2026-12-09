@@ -1,5 +1,24 @@
 # san-flavored kernel versions
 
+## 0.8.0 (2026-12-09)
+
+Updates to [kernel-t71](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t71)
+with 233 upstream patches and 29 custom patches on Linux v7.3. The source also
+includes the upstream Open Device Helper switch from `8a9fecb`.
+
+Upstream patches 0247 and 0248 replace the experimental double-tap-to-wake
+patches 1070 and 1071. Double-tap-to-wake is off by default. Enable it under
+Display in the updated Helper or use `tb323fu-ctl touch tap-to-wake on`.
+Scripts that used the old `dt2w` attribute can use `power/wakeup` on the same
+SPI device and write `enabled` or `disabled`. The Helper reapplies its own
+setting when installed.
+
+This version brings in the folio lid switch, updated haptics, the Gunyah
+watchdog and experimental Gunyah VMs. IPv4 and IPv6 policy routing for
+Waydroid and Mihomo TUN comes from the upstream kernel configuration. The
+Iris initialization recovery patch 1064 remains in the custom series.
+Tablet boot, wake behavior and standby power still need device validation.
+
 ## 0.7.0 (2026-12-03)
 
 Updates to [kernel-t70](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t70)

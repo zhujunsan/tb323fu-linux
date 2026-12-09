@@ -46,6 +46,15 @@ in {
       default = true;
       description = "Install the GTK4/libadwaita settings app.";
     };
+    mesa.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Use the project's Mesa build (Turnip and rusticl for the Adreno 840) for Vulkan and
+        OpenCL in every session. GL keeps using the distribution's Mesa. The helper's Mesa
+        channel does not apply on NixOS: the version is the one this flake pins.
+      '';
+    };
     gnome.enable = lib.mkOption {
       type = lib.types.bool;
       default = config.services.desktopManager.gnome.enable or false;
@@ -168,7 +177,9 @@ in {
           ExecStart = "${pkgs.hexagonrpc}/bin/hexagonrpcd -f /dev/fastrpc-adsp-secure -d adsp -s -R ${cfg.sensors.dataDir}";
           User = "fastrpc";
           Group = "fastrpc";
-          Restart = "on-failure";
+          # started right after the ADSP comes up, it can find the sensor PD not
+          # ready yet and exit 0; then no sensors appear until it is started again
+          Restart = "always";
           RestartSec = 5;
         };
       };
@@ -196,6 +207,14 @@ in {
       systemd.tmpfiles.rules = [ "C /etc/tb323fu/helper.toml - - - - ${initialHelperToml}" ];
     })
     (lib.mkIf cfg.settingsApp.enable { environment.systemPackages = [ settings ]; })
+    (lib.mkIf cfg.mesa.enable {
+      environment.sessionVariables = {
+        VK_DRIVER_FILES = "${pk.tb323fu-mesa}/share/vulkan/icd.d/freedreno_icd.aarch64.json";
+        VK_ICD_FILENAMES = "${pk.tb323fu-mesa}/share/vulkan/icd.d/freedreno_icd.aarch64.json";
+        OCL_ICD_VENDORS = "${pk.tb323fu-mesa}/etc/OpenCL/vendors";
+        RUSTICL_ENABLE = "freedreno";
+      };
+    })
     (lib.mkIf cfg.gnome.enable {
       environment.systemPackages = [ extension ];
       # userspace/desktop/gnome/90_tb323fu-integer-scale.gschema.override

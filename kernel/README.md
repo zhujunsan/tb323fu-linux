@@ -9,9 +9,9 @@ The series by subsystem. Origin, author and status of each patch: [PROVENANCE.md
 | Area | Patches |
 |---|---|
 | Display: DPU, DSI, MDSS | 0007, 0008, 0009 (display clocks), 0023, 0029 (MDSS SMMU), 0032, 0050, 0052, 0065, 0079, 0081-0083 (INT2 GDSC), 0097, 0105, 0110 (idle refresh rate), 0216 (its timeouts at the slowest rate), 0229 (one flush per CTL per kickoff), 0131 (colour management without a modeset) |
-| DSI panel and backlight | 0019 (second DSI in the SoC DT), 0020, 0066, 0109 (NT36523 CSOT panel modes), 0142 (144 Hz), 0144 (physical size), 0028 (AW99706 backlight) |
+| DSI panel and backlight | 0019 (second DSI in the SoC DT), 0020, 0066, 0109 (NT36523 CSOT panel modes), 0142 (144 Hz), 0144 (physical size), 0247 (reset left alone when the panel is off, for the touch wake gesture), 0028 (AW99706 backlight) |
 | DisplayPort and the USB-C combo PHY | 0051, 0057, 0098, 0101, 0102, 0137 (no re-probe of a set-up sink), 0155 (a sink attached at boot), 0228 (HPD low after an unplug during suspend), 0157-0199 (IRQ_HPD events v8 and DisplayPort MST v7, both under review upstream), 0200-0203, 0205 (MST fixes: a boot deadlock, one LM per monitor with colour management, topology suspend/resume, PHY kept while the MST link is up; no link maintenance from IRQ_HPD while the link is down, a hang with a monitor attached at boot), 0138, 0139 (four-lane HBR3, e.g. 5120×2160 (21:9) at 75 Hz); PHY 0096, 0099, 0100, 0133 (DP-only mode across suspend); 0150, 0151 (DP PHY released after an unplug, so USB survives the next suspend) |
-| USB and Type-C | 0036 (NCM gadget), 0059 (USB GDSCs), 0060 (pmic_glink altmode), 0061 (UCSI), 0147 (UCSI leaves the mux to the altmode driver), 0062, 0104 (dwc3), 0134 (FSA4480 in DP-only modes), 0211-0213 (dwc3 UTMI clock in DP-only modes, v4 as sent upstream) |
+| USB and Type-C | 0036 (NCM gadget), 0059 (USB GDSCs), 0060 (pmic_glink altmode), 0061 (UCSI), 0147 (UCSI leaves the mux to the altmode driver), 0104 (dwc3), 0231-0235 (eUSB2 PHY type, dwc3 wakeup interrupts for eUSB2), 0134 (FSA4480 in DP-only modes), 0211-0213 (dwc3 UTMI clock in DP-only modes, v4 as sent upstream) |
 | Power, charging, ADC | 0033, 0107, 0132 (qcom_battmgr), 0039 (PMIC5 Gen4 ADC) |
 | Audio | 0034, 0035, 0037 (ASoC), 0075-0077 (GPR/APM), 0207 (DisplayPort audio link); the amplifier driver is [out of tree](#out-of-tree-module) |
 | Camera | 0013-0018 (CSI2 PHY, linux-next), 0040, 0042, 0043 (CAMSS), 0041, 0045 (sensors), 0044 (CCI pull-up), 0047 (focus motor), 0063, 0064, 0074 (camera PLL), 0116 |
@@ -24,9 +24,10 @@ The series by subsystem. Origin, author and status of each patch: [PROVENANCE.md
 | Clocks and power domains | 0046, 0072, 0073, 0103 |
 | Wi-Fi, Bluetooth, PCIe | 0024, 0058, 0113, 0209, 0210 (ath12k; 0209-0210: a fixed permanent MAC address), 0030, 0130 (Bluetooth), 0049, 0056 (PCIe), 0078 |
 | Remoteproc and QRTR | 0114 (QRTR name service; the modem) |
-| Input, haptics, LEDs | 0025-0027, 0053 (NT36536 touch and pen), 0143, 0145, 0146, 0153 (Tab Pen Plus report formats, pressure range, tilt axes), 0217-0222 (AW86937 haptics), 0048, 0154 (AW22127 LED ring: color effects, zones, LED current) |
+| Input, haptics, LEDs | 0025-0027, 0053 (NT36536 touch and pen), 0248 (opt-in double tap to wake), 0143, 0145, 0146, 0153 (Tab Pen Plus report formats, pressure range, tilt axes), 0217-0222, 0240-0245 (AW86937 haptics: AUTO_BST/VBAT fix, DT boost voltage and 170 Hz LRA, AW86937 analog init, 170 Hz waveform bank and native one-shot FF, board DT, a stop for a rumble replaced by a delayed click), 0048, 0154 (AW22127 LED ring: color effects, zones, LED current), 0246 (the folio cover Hall switch as a lid switch on GPIO 65) |
 | Storage | 0012 (UFS) |
-| Board device tree, config, boot | 0230 (no ID read from the DCC TPDM, which hangs boot on newer firmware), 0054 (board DTs), 0055 (config fragments), 0148 (no `no_console_suspend`), 0156 (dwc3 glue built in), 0214 (system clock not set from the PMIC RTC), 0011 (defconfig fragment), 0021 (built-in DTB), 0022 (boot progress marks, debug) |
+| Virtual machines (Gunyah host) | 0237 (`/dev/gunyah` from the Android common kernel), 0239 (VMs with shared, not lent, memory), 0238 (large ones) |
+| Board device tree, config, boot | 0236 (the Gunyah watchdog in place of the emulated APSS one, which never resets the SoC), 0230 (the DCC TPDM marked failed: reading its ID hangs boot on newer firmware), 0054 (board DTs), 0055 (config fragments), 0148 (no `no_console_suspend`), 0156 (dwc3 glue built in), 0214 (system clock not set from the PMIC RTC), 0011 (defconfig fragment), 0021 (built-in DTB), 0022 (boot progress marks, debug) |
 
 The **Status** column of PROVENANCE.md says where a patch stands upstream:
 
@@ -35,6 +36,7 @@ The **Status** column of PROVENANCE.md says where a patch stands upstream:
 | upstream, upstream (linux-next), upstream (queued for v7.4) | already merged upstream or queued in a maintainer tree; carried until the base includes it |
 | pending upstream | someone else's series on the mailing list, not merged yet |
 | community, not upstream | from a community tree ([kaanapali-mainline](https://github.com/kaanapali-mainline/linux), [infiniti-mainline](https://github.com/infiniti-mainline/linux)), not posted upstream |
+| Android common kernel, not upstream | from the [Android common kernel](https://android.googlesource.com/kernel/common/), whose driver was not merged upstream |
 | sent upstream, upstream vN | this project's patch, posted to the mailing list (date, version and review state in the column) |
 | upstream candidate | this project's patch, written to be sent but not posted yet |
 | local | this project's patch, specific to this board or not ready for upstream |
@@ -71,8 +73,8 @@ git am /path/to/tb323fu-linux/kernel/patches/*.patch        # all of them, in or
 | `baldur-extra.fragment` | merged last: everyday devices and file systems (exFAT, NTFS, btrfs, game controllers, UAS, tethering), Waydroid's binderfs, MGLRU, zswap, BTF/kprobes/ftrace, and virtual devices for automated tests (vkms, dummy sound, dummy USB, vivid). Modules load only when used; the file lists what is built in |
 | `reference.config` | the full `.config` of a release kernel (its header names which), for comparison |
 
-The same fragments are also added to the tree by patch 0055 (`arch/arm64/configs/`). The copies here have
-`CONFIG_INITRAMFS_SOURCE` blanked — set it to your own initramfs (built with [`initramfs/build.sh`](initramfs/)); the version inside patch 0055 still names the path of the original build machine.
+Patch 0055 also adds the fragments to the tree (`arch/arm64/configs/`), as they were when it was written. The
+copies here are the current ones, and have `CONFIG_INITRAMFS_SOURCE` blanked — set it to your own initramfs (built with [`initramfs/build.sh`](initramfs/)); the version inside patch 0055 still names the path of the original build machine.
 
 <details>
 <summary>What <code>baldur-netfilter.fragment</code> enables</summary>

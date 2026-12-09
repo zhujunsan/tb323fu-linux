@@ -14,8 +14,10 @@ synchronization sets the clock once Wi-Fi is up. To set the clock before connect
 below. The time zone comes from the PC you built on. A Wi-Fi icon with a `?` means the internet check failed; it
 usually clears within a minute.
 
-**san-flavored RTC restore and TUN routing:** the custom kernel enables IPv4 and IPv6 policy routing, which Mihomo's
-TUN `auto-route` needs in addition to `CONFIG_TUN`. Install the RTC userspace component once in each Linux root
+Upstream t71 enables IPv4 and IPv6 policy routing, which Mihomo's TUN `auto-route` needs in addition to
+`CONFIG_TUN`.
+
+**san-flavored RTC restore** is installed once in each Linux root
 with `sudo sh custom/rtc/install.sh` from this checkout, or extract the CI artifact's `rtc-userspace.tar.gz` first
 and run the same command. This enables `tb323fu-rtc-restore.service` before network time clients. It restores an
 unsynchronized system clock from `rtc0/since_epoch + persist/time/ats_2 / 1000`; an already synchronized clock
@@ -86,7 +88,9 @@ the boot image, not from the distribution's packages.
 After the install, every application uses the distribution's Mesa. The project also offers its own Mesa build for this
 GPU, Turnip (Vulkan) and rusticl (OpenCL), which is much faster for GPU compute: about 2.7 times the Geekbench 7 OpenCL
 score of Debian's Mesa on one tablet, for orientation only ([Performance → GPU](performance.md#gpu)). OpenGL and the
-desktop keep using the distribution's Mesa either way. It is optional and comes as a binary release only.
+desktop keep using the distribution's Mesa either way. It is optional. The patches it is built from, with
+an explanation of each, are in [mesa-a8xx](https://github.com/joonhoekim/mesa-a8xx)
+([site](https://joonhoekim.github.io/mesa-a8xx/)).
 
 - **Try it:** Open Device Helper → **Performance** → Graphics Drivers → **Check Now**, then Download and Install…, and
   switch on **Use the Project's Mesa**; or `tb323fu-ctl mesa update` and `tb323fu-ctl mesa on`. Applications started

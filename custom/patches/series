@@ -27,5 +27,3 @@ wifi/1056-arm64-dts-qcom-baldur-wifi-root-port-t-power-on-80us.patch
 video/1057-media-iris-vpu4x-size-the-AV1-line-buffer-for-10-bit-output.patch
 system/1058-firmware-qcom-scm-disable-SDI-when-download-mode-is-switched-off.patch
 video/1064-media-iris-cleanup-on-core-init-timeout.patch
-display/1070-drm-panel-novatek-nt36523-keep-baldur-TDDI-alive-for-DT2W.patch
-input/1071-input-nt36536-add-LPWG-double-tap-to-wake-with-sysfs-toggle.patch
