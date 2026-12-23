@@ -97,6 +97,10 @@ android/install-module.sh install             # refuses unless boot_a == boot_b;
 android/install-module.sh status              # prints the hashes
 ```
 
+If the backup write fails, stop before installing the module. While Android is still running and
+`boot_a` still holds its original image, retry with `android/install-module.sh prepare-boot-b --rewrite`.
+This repeats the write even if the hashes match after the error.
+
 Keep the printed sha256 of `boot_b`. It goes into the boot image and into every root as
 `/etc/tb323fu/android-boot.sha256`, and `tools/cycle.sh` takes it as `ANDROID_BOOT_SHA256`.[^stale-hash] Put it in a
 small directory the builders read:
@@ -146,11 +150,17 @@ initramfs has **no firmware** (it cannot be redistributed), so every root needs 
 ### 3b. Build it yourself
 
 **[verified]**[^built-3b] Follows [`kernel/README.md`](../kernel/README.md), [`kernel/initramfs/README.md`](../kernel/initramfs/README.md)
-and [`tools/build-boot.sh`](../tools/build-boot.sh). On Debian or Ubuntu:
+and [`tools/build-boot.sh`](../tools/build-boot.sh).
+
+On Debian or Ubuntu, install `dwarves` for `pahole` and `console-setup-linux` for the initramfs font.
+In [#80](https://github.com/joonhoekim/tb323fu-linux/discussions/80), the build completed without
+`pahole` but lost BTF and sched_ext. Clang 18.1.8 with `pahole` reproduced the t71 reference configuration
+apart from the builder's own options. Check `CONFIG_DEBUG_INFO_BTF=y` and `CONFIG_SCHED_CLASS_EXT=y` in
+`out/.config` after `olddefconfig` if you need those features.
 
 ```sh
 sudo apt install clang lld llvm make flex bison bc libssl-dev libelf-dev rsync cpio kmod squashfs-tools \
-    python3 git gcc-aarch64-linux-gnu console-setup-linux
+    python3 git gcc-aarch64-linux-gnu dwarves console-setup-linux
 # a static arm64 busybox and regulatory.db, unpacked from the arm64 packages (works on an x86-64 PC)
 apt-get download busybox-static:arm64 wireless-regdb    # add the arm64 architecture or fetch the .deb from ports
 dpkg-deb -x busybox-static_*_arm64.deb bb && dpkg-deb -x wireless-regdb_*.deb regdb
@@ -281,10 +291,15 @@ sudo env ROOT_PARTLABEL=tb323fu-ubuntu \
 sudo umount /mnt/t
 ```
 
-- **Platform packages (Ubuntu):** download the `tb323fu-*.deb` files and `SHA256SUMS` of the newest `helper-v…`
-  [release](https://github.com/joonhoekim/tb323fu-linux/releases) into `debs/`, check them
-  (`cd debs && sha256sum -c SHA256SUMS`) and pass the directory as `DEBS_FROM=`.
-  [`packaging/debian/build-debs.sh`](../packaging/) builds the same packages on an arm64 machine. Without them the
+- **Platform packages (Ubuntu and Debian):** use an empty `debs/` directory. From one `helper-v…`
+  [release](https://github.com/joonhoekim/tb323fu-linux/releases) download `SHA256SUMS` and the debs for
+  `tb323fu-platform`, `tb323fu-helper`, `tb323fu-settings` and `tb323fu-helper-gnome`. Run
+  `(cd debs && sha256sum --ignore-missing -c SHA256SUMS)` and check that **each downloaded deb** says `OK`.
+  The manifest also lists files you did not download. Pass the directory as `DEBS_FROM=`. For Debian 13 use
+  [`rootfs/debian/build-rootfs.sh`](../rootfs/debian/build-rootfs.sh) and your Debian partition label.
+  Both builders skip the settings app and extension without GNOME and ignore any
+  [optional camera packages](#optional-camera-package) in the directory.
+  [`packaging/debian/build-debs.sh`](../packaging/debian/build-debs.sh) builds the same four packages on an arm64 machine. Without them the
   root boots, but audio routing, sensors, the emergency key and the helper are missing.
 - Other builders list their options at the top (Arch: `DEBS_FROM` unpacked or `PKGS_FROM`; Fedora and SteamOS handle
   the platform files themselves; NixOS uses `flake.nix`).
@@ -309,6 +324,34 @@ adb shell su -c 'zcat /sdcard/root.img.gz | dd of=/dev/block/mmcblk1p1 bs=419430
 
 Then grow the filesystem to the partition once Linux runs (`resize2fs /dev/mmcblk0p1`).
 </details>
+
+### Optional camera package
+
+The guided install and both builders keep the distribution's libcamera. No platform package requires
+`tb323fu-libcamera`. Releases before `helper-v0.4.12` work without it. To try the experimental PipeWire plugin
+after booting Linux, download **only the file for your system** and verify it against the same release's
+`SHA256SUMS` as above. Both files provide the same arm64 package. When given both files, apt selected
+the Ubuntu build even on Debian 13 with backports enabled.
+
+These commands use the [0.4.12 release filenames](https://github.com/joonhoekim/tb323fu-linux/releases/tag/helper-v0.4.12).
+Locally built debs and their internal versions use `-1~` where these filenames use `-1.`.
+Check `dpkg-deb -f ./FILE.deb Package Version Architecture Depends` before installing. The plugin needs
+`libspa-0.2-modules` from the PipeWire 1.6 series. The 0.4.12 builds require at least 1.6.2 on Ubuntu
+and 1.6.9 on Debian, both below `1.7~`.
+
+- **Ubuntu 26.04 (resolute)** uses the Ubuntu archive.
+  ```sh
+  sudo apt install ./tb323fu-libcamera_0.8.0+tb323fu.0.4.12-1.ubuntu26.04_arm64.deb
+  ```
+- **Debian 13 (trixie)** needs PipeWire 1.6 from `trixie-backports`. The builder leaves backports disabled.
+  If you want to use it, enable that suite and run `sudo apt update` first.
+  ```sh
+  sudo apt -t trixie-backports install ./tb323fu-libcamera_0.8.0+tb323fu.0.4.12-1.deb13_arm64.deb
+  ```
+
+Log out and back in, then run `tb323fu-ctl camera` to check for `patched`. To switch back, run
+`sudo apt remove tb323fu-libcamera` and log in again. See the [package notes](../packaging/libcamera/README.md)
+for the effect on PipeWire upgrades and applications that use libcamera directly.
 
 ## 6. Write `boot_a` and boot Linux
 
@@ -362,9 +405,16 @@ removing Linux: [After installing](after-install.md).
 > **Warning: this wipes Android's data (a factory reset).** Apps, accounts and files in Android's internal storage are
 > gone. `boot_a`, `boot_b`, root in `init_boot` and the bootloader are not affected. Back up what you need first.
 
-The internal storage is much faster than a card.[^storage-speed] Android's `userdata` is the last partition of UFS
-LUN 0, f2fs (cannot be shrunk) and encrypted, so you shrink it and let Android format it again. Work from Linux booted
-from the SD card (Android's `sgdisk` cannot edit the table).[^layout-8]
+In [#83](https://github.com/joonhoekim/tb323fu-linux/discussions/83), a user with a 24 GB PRC tablet on
+ZUXOS 2.0.12.088 booted Ubuntu from microSD and Fedora from internal storage with the unmodified `kernel-t71`
+release. That report covers the resulting setup. The commands below copy the running microSD system to internal storage.[^layout-8]
+
+The internal storage is much faster than a card.[^storage-speed] Android's encrypted f2fs file system cannot be
+shrunk. You recreate the `userdata` partition at a smaller size and let Android format it again. Work from Linux
+booted from the SD card (Android's `sgdisk` cannot edit the table). Check that `userdata` is the last partition
+on UFS LUN 0 and that nothing on that disk is mounted. Substitute your disk and partition numbers for the examples.
+Before formatting, verify that each path under `/dev/disk/by-partlabel/` points to the intended partition on UFS.
+Stop if the card and UFS both have a partition named `baldur-root`. The link can point to the running system.
 
 ```sh
 # 1. find LUN 0 and userdata by name, never by number
@@ -407,6 +457,8 @@ Linux starts from `baldur-root` on the internal storage.
 (KernelSU's userspace, allow list and modules) is gone. Then:
 
 1. Enable USB debugging, reinstall the KernelSU manager APK of the same version with `adb install`, allow **Shell**.
+   In [#83](https://github.com/joonhoekim/tb323fu-linux/discussions/83), LTBox 3.3.9 reported that
+   `init_boot` was already patched. Reinstalling the manager and granting Shell access restored root access.
 2. Disable the OTA apps again ([rooting.md, step 3](rooting.md#3-root-on-android-kernelsu)).
 3. `android/install-module.sh install` again (`boot_b` is unchanged, so the hash stays the same).
 

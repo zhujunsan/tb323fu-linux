@@ -1,14 +1,14 @@
 {
-  "version": "0.8.0",
-  "upstream_kernel": "t71",
+  "version": "0.9.0",
+  "upstream_kernel": "t72",
   "changes": [
-    "合入上游 t71。双击亮屏改用上游 0247–0248，默认关闭。新版 Open Device Helper 可在「显示」页开启，已有脚本可改用 `/sys/bus/spi/devices/spi0.0/power/wakeup`，写入 `enabled` 或 `disabled`。",
-    "合入上游保护套开合休眠与唤醒、双马达触觉反馈更新、Gunyah 看门狗和实验性虚拟机支持。",
-    "Waydroid 和 Mihomo TUN 共用上游内核配置提供的 IPv4/IPv6 策略路由。保留 Iris 硬解初始化超时恢复补丁 1064。"
+    "合入上游 kernel-t72，保留 San 的 29 个定制补丁。DisplayPort MST 更新至 v10，调整扩展坞热插拔和链路清理。",
+    "默认停止每 2 毫秒轮询 CPUCP 的内存频率投票，减少空闲时的中断和唤醒。",
+    "后置相机模拟增益上限调整为 64 倍，恢复时重新应用对焦位置，调整 GT9764 末步时序。"
   ],
   "known_issues": [
-    "双击亮屏的息屏唤醒和待机功耗、保护套唤醒及 Iris 超时恢复尚待实机验证。",
-    "以 microSD 为根分区时，发布镜像仍无法开启可选的 202 MHz 校准。部分 MST 显示器仍可能遇到链路训练问题。"
+    "MST v10 的双外屏、4K 和音频尚待验证，部分 USB 设备可能在首次唤醒时重新连接。",
+    "以 microSD 为根分区时，发布镜像仍无法开启可选的 202 MHz 校准。"
   ],
-  "device_validation": "本版的平板启动、休眠恢复和外设尚未实测。"
+  "device_validation": "本版尚未在 San 平板实测启动、待机功耗、相机和扩展坞。"
 }

@@ -2,12 +2,51 @@
 
 ## Unreleased
 
+## 0.4.14 — 2026-12-22
+
+- **Updates** brings helper, kernel and graphics driver updates together. Check for helper updates and read
+  release notes even when NixOS or a package manager handles installation.
+- **Android** now includes the emergency volume key shortcut. `--page emergency-key` still works.
+
+## 0.4.13 — 2026-12-22
+
+- **The quick-settings extension now supports GNOME Shell 51.**
+- **NixOS runs the new helper after a system switch.** A D-Bus call during the switch could start the old version
+  again, which then kept running until the next boot.
+
+Platform files:
+
+- **Automatic rotation after resume.** On NixOS with Subline, the desktop could request the accelerometer
+  before the sensor service had its D-Bus name. The platform sleep hook now waits up to three seconds for it.
+- **Switching back to Android.** `back-to-android` now stops before rebooting if writing, syncing or
+  verifying the Android boot image fails.
+
+## 0.4.12 — 2026-12-16
+
+- **Debian and Ubuntu: a package with the patched libcamera**, `tb323fu-libcamera`
+  ([`packaging/libcamera`](../packaging/libcamera/README.md), experimental): the camera improvements that NixOS got in
+  0.4.11. It is installed beside the distribution's libcamera and needs PipeWire 1.6 (Debian 13: from backports).
+- **About and `tb323fu-ctl camera` show which libcamera the cameras use:** the patched one, the patched one from the
+  next login, or the distribution's.
+
+## 0.4.11 — 2026-12-16
+
 - **Double tap to wake:** a switch for waking the tablet with a double tap on the dark screen (Display page,
   `tb323fu-ctl touch tap-to-wake on|off`, `[touch] tap_to_wake`). Off by default; shown on kernels that have the
   gesture (kernel-t71 and later). Enabling applies from the next time the display goes off.
 
 Platform files:
 
+- **Camera tuning for libcamera 0.8:** 0.8 looks for the tuning files in `ipa/softisp` instead of `ipa/simple`, so it
+  used neither. Both folders are installed now, and the files for 0.8 have color matrices: colors were pale without.
+- **NixOS: a better camera.** The module builds PipeWire and WirePlumber against libcamera 0.8.0 with the patches of
+  [`userspace/libcamera`](../userspace/libcamera/README.md) (`services.tb323fu.camera.libcamera`, on by default). The
+  exposure settles within half a second instead of four to more than ten, the rear camera focuses by itself in under a
+  second, the colors are right from the first picture, and there is noise reduction and lens shading correction. The
+  rear lens is powered only while the camera streams. `services.tb323fu.camera.mainsFrequency = 50` for 50 Hz lighting.
+  The tuning files for this libcamera are in `ipa-patched`; an unpatched one refuses them.
+- **NixOS: WirePlumber and PipeWire see the camera tuning.** The variable that names its folder was only set for login
+  shells, so camera apps ran without it.
 - **Sensors after boot on every distribution:** iio-sensor-proxy is started again when it exits, as it does when it
   starts before the sensor hub is up. The restart was only in the optional Debian/Ubuntu/Fedora drop-in, so on NixOS
   (and other roots without it) the accelerometer was missing after most boots until the proxy was restarted by hand.

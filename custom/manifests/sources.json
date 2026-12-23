@@ -1,7 +1,7 @@
 {
   "upstream": {
     "repository": "joonhoekim/tb323fu-linux",
-    "commit": "8a9fecb489c22f7c954593b14ddf03a5c5461153"
+    "commit": "39ab1c812b4d4d35b9e30f7d1ceba765caad4c3e"
   },
   "linux": {
     "repository": "https://github.com/torvalds/linux.git",
@@ -172,39 +172,39 @@
     "0169-drm-msm-dp-add-support-for-programming-p1-p2-p3-regi.patch": "783b389d56543692f0187fa0b7fb920efecc600ec2cdf3d2e1c9f6c5c96ec562",
     "0170-drm-msm-dp-add-MST-stream-register-definitions.patch": "9fcc82451eacdff1863c286e819435c79d64ff7d8a7eba205b1c63ad2d692d98",
     "0171-drm-msm-dp-add-stream-aware-link-register-accessors.patch": "24b76e6baa5e379411b536a008efdc5d97a630a4b59554bc8f1b00aa498c3c7f",
-    "0172-drm-msm-dp-add-support-to-send-ACT-packets-for-MST.patch": "eb889ca5aeb84876aa00a58ade6b3b83622dbacd5b36d9966eb4654718f62ec8",
-    "0173-drm-msm-dp-add-support-to-enable-MST-in-mainlink-con.patch": "7991d428a2275c05e12a3e192e5eb6b4c2a6a808b2c50abd05a49adb2e9cfe31",
-    "0174-drm-msm-dp-no-need-to-update-tu-calculation-for-mst.patch": "9df78d780db530491a5ca030a1ab9a71d799b78f42d3bce64d6e83dcf0d02227",
-    "0175-drm-msm-dp-always-program-MST_FIFO_CONSTANT_FILL-for.patch": "e76d49e7bc3b5dcefcc55af855aa320068a5c2ffcc1da4dcad5b618f94782065",
-    "0176-drm-msm-dp-add-support-for-sending-VCPF-packets-in-D.patch": "7c405a4ae8a4f4b32b5aca927c7f974cef5aef4018a5adc7d0a811edaf087d07",
-    "0177-drm-msm-dp-add-support-for-MST-channel-slot-allocati.patch": "4e20787209e31139a7cc06b6ebb709e1d2e285e095d8f01099bf62eca0de37ff",
-    "0178-drm-msm-dp-replace-power_on-with-active_stream_cnt.patch": "135acc5d18d24d52086e6b7c7e9b816c3d8f03661a057eff0dba2082386723ba",
-    "0179-drm-msm-dp-factor-out-_helper-variants-of-bridge-ops.patch": "288237aece9751b339aa307bbc2622836b98f578b787cabf2423e32f9bf7dc8f",
-    "0180-drm-msm-dp-add-link_ready-to-manage-link-level-opera.patch": "6d1f750850792c69f30c12d34d8be2bc2983989abf9c474b4b8acb34c4ba8ab2",
-    "0181-drm-msm-dp-add-msm_dp_display_get_panel-to-initializ.patch": "9d93ad1c9bf0d8cb66bff6d6563b24e0593428eb4c3798c8ff2a9976ae12e13b",
-    "0182-drm-msm-dp-introduce-dp_mst_drm-module.patch": "d5be95a17efa5af444bb394a3473ad2cd8118da2a708ccc4b5aa1625dea5dbc9",
-    "0183-drm-msm-dp-add-MST-connector-creation-and-topology-c.patch": "4371f91fcf4dadee06b4d0bbe044280e75c7f244ef3643729c8242fd1eaf6578",
-    "0184-drm-msm-dpu-pass-msm_display_info-to-dpu_encoder_get.patch": "4cb91ad71edf1fe717357c42a06c2acf8bff83702def584f9d17de67cdb901ad",
-    "0185-drm-msm-dpu-use-stream_id-to-select-MST-interfaces.patch": "a70296b8c6134381951bc93a3439c8b627effb942dffc39404e71ebcd5e99921",
-    "0186-drm-msm-dpu-add-per-stream-MST-encoders.patch": "9529733ee7e751c2deab6e22bd6a8e825ab40189f00a13f5ba27be0c25c4b692",
-    "0187-drm-msm-dp-move-link-capabilities-to-dp_link.patch": "e0a2828c7dc261293867985b7fe2c9a326f7012d9aef42afa7a6a698c3d31f09",
-    "0188-drm-msm-dp-add-atomic-stream-handling-for-MST.patch": "b310aff45f3e5829c0735ffdebd24e2b1be6ebef8111576e73f8dc12a3bbceae",
-    "0189-drm-bridge_connector-suppress-hotplug-for-IRQ_HPD-wi.patch": "fe892685f6c93f9189797994bc52e9d3531d8dfe2655cfa9a7a7be979f8f594b",
-    "0190-drm-bridge_connector-avoid-detect-based-HPD-notifica.patch": "bb929b6b4b4c589b92310eaff22db5f9ca12134b6692b45112117521f48b0c3f",
-    "0191-drm-msm-dp-add-HPD-callback-for-dp-MST.patch": "1c449da8d5d2c209a81cdea596b6f218a32b2d7ef001077f147b1cb4f1097990",
-    "0192-drm-msm-dp-wire-MST-helpers-into-atomic-check-and-co.patch": "731452c1f761e9477b12484f48f44066b14bcaa2daa6769abf4a6a86d2785d7c",
-    "0193-drm-msm-dp-mark-the-SST-bridge-disconnected-when-mst.patch": "b474fe8896b692ed866ee562dccee7ec82ba95b8aaa35ad6e42dc41244cff9e1",
-    "0194-drm-msm-dp-enable-MST-on-capable-sinks.patch": "b3775dd526b2b38dd6c93b9ab2bcf12f2679657ca4c94ede359a3767d5376bb8",
-    "0195-drm-msm-dp-mark-the-SST-bridge-disconnected-when-an-.patch": "84a35ccfbce9f0bb6ad1d11c2d33b519c303653f05342c5cbbd6910759d18450",
-    "0196-drm-msm-dp-mark-the-SST-connector-disconnected-when-.patch": "ae557d1f0e590ffbb7a6c07c84be3eaf0e8eaa263177ed74da7379850ee1337c",
-    "0197-drm-msm-dp-wake-threaded-handler-for-HPD-IRQs.patch": "610f2449fda0375f484374a4f45952a821588409694bb9ebca6f2ed382080e9b",
-    "0198-drm-msm-dp-order-IRQ-HPD-handling-with-plug-state-ch.patch": "4a7542657c729ad82f3383989b0db6bfc1a742d6f8e71104e6e6ea9f123df2dd",
-    "0199-soc-qcom-pmic-glink-altmode-skip-retimer-reset-on-DP.patch": "c2f7e3f9d8b99d26d2356023ae68dd3f9d45b12ceb4bae084c559dd67e2cee32",
-    "0200-drm-msm-dp-don-t-take-mode_config.mutex-under-plugge.patch": "b9ee12afabdc80b15da1db874a8f0a0ad7be59bca252022a315dc98b138e07da",
+    "0172-drm-msm-dp-skip-sink-requests-while-the-mainlink-clo.patch": "30c5f1d0a075800a0e477a8cc5d7a2d4305059c4e34710e13e417ce471d90ac6",
+    "0173-drm-msm-dp-add-support-to-send-ACT-packets-for-MST.patch": "3a58da044b69e0382013eeb0532be167c8504ad7a7f915e40e394f6d7f4084b8",
+    "0174-drm-msm-dp-add-support-to-enable-MST-in-mainlink-con.patch": "cfa51f141c4132552d04e88890ce7f0cf3ebdb7ccc440218ca19a75ac3e95956",
+    "0175-drm-msm-dp-no-need-to-update-tu-calculation-for-mst.patch": "ca837cc4a92d30b7e1e64af6c763ba8d5d0ce4de601496834eb5922d365cc867",
+    "0176-drm-msm-dp-always-program-MST_FIFO_CONSTANT_FILL-for.patch": "7198fb8b88d2bda92d53cfc44ea0a0862ec3fa0b7fbb95591b1e5c4777f4a8f8",
+    "0177-drm-msm-dp-add-support-for-sending-VCPF-packets-in-D.patch": "c2c81d954b2cc23c0f3d3d8c8ac99e1e5eebf13bb7ab0f3d718c3c2662549bda",
+    "0178-drm-msm-dp-add-support-for-MST-channel-slot-allocati.patch": "b9de5dbf6b4cb9861d9274ef932df7324616905c47d8a08aa4dd01b13b1f40aa",
+    "0179-drm-msm-dp-replace-power_on-with-active_stream_mask.patch": "0533744b110e4f468fdf406ba76f43ac7aee575d9b033d153cc6f917b2e7c55a",
+    "0180-drm-msm-dp-factor-out-_helper-variants-of-bridge-ops.patch": "5ca44909728dd57c9b4fc2a2b6cca2f6029ad6b4f10825eff2caa983c070e363",
+    "0181-drm-msm-dp-add-link_ready-to-manage-link-level-opera.patch": "5ca53720e2c4892b81ffda93a598a89ece8df76d52c1d409efd77b38f893b146",
+    "0182-drm-msm-dp-add-msm_dp_display_get_panel-to-initializ.patch": "9f0b185589e795034c22daeb0568637482c1cc884d8de21bd8c3c8e61df8c2c2",
+    "0183-drm-msm-dp-introduce-dp_mst_drm-module.patch": "823c2ed314e1c3a7740c169f3da0ca1552d2af8d87ff96ff0d386a50041dabc0",
+    "0184-drm-msm-dp-add-MST-connector-creation-and-topology-c.patch": "612e036417fcd657df140ea0ea9e1a6d9ad67eb8e70b6ef41d361e5635ca3c41",
+    "0185-drm-msm-dpu-pass-msm_display_info-to-dpu_encoder_get.patch": "50ba53ced94fecf81fdf3bb56a73bad1b130bcf4fd7a2e32a85887f888cafa5a",
+    "0186-drm-msm-dpu-use-stream_id-to-select-MST-interfaces.patch": "b8ef621f95706635f3f65f152b5db8b2c931b891f80ff1dc41e15f85ec91a0da",
+    "0187-drm-msm-dpu-add-per-stream-MST-encoders.patch": "72ad01c5a259f29ee5683dcf02c03eec064c3c52acf1279d03885d3e617ee3d5",
+    "0188-drm-msm-dp-move-link-capabilities-to-dp_link.patch": "ce062fc1d762bc93b1ea6a21d66be428175bf285528c8a146295eca0fca5b7a0",
+    "0189-drm-msm-dp-add-atomic-stream-handling-for-MST.patch": "cd671915f4b7090636d7003a6cf2126c9f9fd7cffd4f595d09253c6a5b0b2b0d",
+    "0190-drm-bridge_connector-suppress-hotplug-for-IRQ_HPD-wi.patch": "385a5cb780bf9a6512c5ccdf80561e9fad9a8145ad652360e257ab522a38b240",
+    "0191-drm-bridge_connector-avoid-detect-based-HPD-notifica.patch": "f73f6c1f3010e1b611f8185fb20587d1a2a5e10e944249c439d58ed3c7de8350",
+    "0192-drm-msm-dp-add-HPD-callback-for-dp-MST.patch": "2774a1741c5ee2b08a9947b0b665724e3cef81e6c0ef2af125209114ee89ef85",
+    "0193-drm-msm-dp-wire-MST-helpers-into-atomic-check-and-co.patch": "c084269bfe78104e0db75e3b8d1f9118b76aa6721959678feabf8d26b7ef3af2",
+    "0194-drm-msm-dp-mark-the-SST-bridge-disconnected-when-mst.patch": "ca5db2bb715e75b6cee7b93c86054557df168b10ec108dae2b6c0bfbc50d6b4f",
+    "0195-drm-msm-dp-enable-MST-on-capable-sinks.patch": "4e0123bc8cf8c4d0419bac6ba6960b1cb20cccb213c84751164a831e69a0a785",
+    "0196-drm-msm-dp-mark-the-SST-bridge-disconnected-when-an-.patch": "7c97b37d1ab2ac2510a06dc88186d48b63499b634aaf79d2c29d2a5e5672d6c1",
+    "0197-drm-msm-dp-wake-threaded-handler-for-HPD-IRQs.patch": "02c00e370e20efb376c555ec6b70adf58db5a0d3899fd289462241676ec11d5f",
+    "0198-drm-msm-dp-ignore-IRQ-HPD-latched-together-with-an-u.patch": "7853de820f7484ba7277332734b718105a11a6b743c40981a7a05c8fe270895e",
+    "0199-drm-msm-dp-select-MST-stream-bpp-during-atomic-check.patch": "33ee58c30925becb7889bf9b79ab3510b8885562701768b6d77947e6a39b2bcc",
+    "0200-soc-qcom-pmic-glink-altmode-skip-retimer-reset-on-DP.patch": "4e02c582ff90e66018e3e1ff3038948f001d59cec86b0a9f4c96922be5b4ebc7",
     "0201-drm-msm-dpu-with-colour-management-use-one-LM-up-to-.patch": "45371e91d2f88fd540b1db644367c1f845de94a9832e92cc6049521fee5c6da1",
-    "0202-drm-msm-dp-suspend-and-resume-the-MST-topology-acros.patch": "9cb9614d698c0978f0cc41419f9b74c34a7a09f03129e005e4958a20ad64dc82",
-    "0203-drm-msm-dp-keep-the-PHY-when-an-MST-stream-is-disabl.patch": "664ae18708ab8bd4a599131a308673d91e77316871a13989552f9bbfb767ce0b",
-    "0205-drm-msm-dp-ignore-sink-requests-from-IRQ_HPD-while-t.patch": "743476e880631af81e7e3fb530a550775a165ac9d908f2e92cebb2783cd8d751",
+    "0202-drm-msm-dp-suspend-and-resume-the-MST-topology-acros.patch": "b05372e68cfa260d1b968ce76cde090cd1c96df4084679e7e405aea522cc4e59",
+    "0203-drm-msm-dp-don-t-forward-PLL_UNLOCK_DET-to-the-AUX-i.patch": "d88608630530aeccc50e9cc5fdb7fee1dde2c7b83e633c41de4bc24f8b5f305e",
+    "0205-drm-msm-dp-adapt-baldur-plug-tracking-and-failed-SST.patch": "e85eb5d9164f53ebd471745bf44a271a77ac27c0bc62a1f0c4ededd821e2fe8f",
     "0206-media-iris-Fix-iova-allocation-from-restrict-region.patch": "b504fe3eed372b1173c4f3e24e8d1d87863f25d7a38b6810fe32d0e4816002c5",
     "0207-arm64-dts-qcom-kaanapali-lenovo-baldur-Add-DisplayPo.patch": "8326550d389fe943fa3ec00a22856abaadf160e76494ada8a772ffb9fcf8532e",
     "0209-wifi-ath12k-Support-MAC-address-from-the-firmware-no.patch": "da66da79a40888017a6b0ab6f5bd1430e94eb82f8bc2dd3795a3f23eb2770463",
@@ -245,7 +245,11 @@
     "0245-Input-aw86927-stop-a-rumble-replaced-by-a-delayed-cl.patch": "59a265d9dcac1848e602981688b7eff5d8ee8fae459c1ea7c54f9846ea310c91",
     "0246-arm64-dts-qcom-kaanapali-lenovo-baldur-add-lid-switc.patch": "70b35e8a8b1d91145e5883afd09ef1ca593a5a830c42b7073a709dbdb1d89780",
     "0247-drm-panel-novatek-nt36523-leave-reset-alone-when-the.patch": "476e9c827ce31b72fa780aa4ad2e71a91192001443f043678342e8fe807c58b1",
-    "0248-Input-nt36536-add-double-tap-to-wake-DT2W-via-power-.patch": "a427dc0855dd3bf6607242664c283d2bcda5d8d6f9e71fa4ae8099f2f35b5f0e"
+    "0248-Input-nt36536-add-double-tap-to-wake-DT2W-via-power-.patch": "a427dc0855dd3bf6607242664c283d2bcda5d8d6f9e71fa4ae8099f2f35b5f0e",
+    "0249-media-i2c-s5kjns-limit-the-analogue-gain-to-64x.patch": "745e139010b4a14b43a0fe4429492dac2d298b73f527636fcc9d1f5d6aa38d0c",
+    "0250-PM-devfreq-qcom-memlat-do-not-poll-the-CPUCP-votes-b.patch": "d7fe30f7860080f9788bd6a23725d520e5151f8c2c72bd9fb93189b7d515ac10",
+    "0251-media-i2c-dw9719-restore-the-requested-focus-on-resume.patch": "316d3eacd6fa2655518ccabf98e7d4d96484dc2829b3effad2ea0fde129c0712",
+    "0252-media-i2c-dw9719-pause-before-the-last-GT9764-focus-step.patch": "9881d645fbec8fc78fa88b18f049841e999d25a196a130abb3c5b2d81472d469"
   },
   "candidates": [
     {
@@ -708,7 +712,7 @@
       "provenance": "Pinned downstream y28 patch"
     }
   ],
-  "audited": "2026-12-09",
+  "audited": "2026-12-23",
   "previous_verified_build": {
     "project_commit": "10fa3f366f1be21aa6748f4616249496c1b20754",
     "upstream_commit": "2ba0908546b482792d3bf03a102799060b90553e",
@@ -720,9 +724,9 @@
   },
   "baseline_reference": {
     "repository": "joonhoekim/tb323fu-linux",
-    "release": "kernel-t71",
-    "source_commit": "41daa490c4b55d9e75e221341fca7222081b8be8",
-    "url": "https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t71",
+    "release": "kernel-t72",
+    "source_commit": "cfc391e2307cacfe50f1e5250ca5c19d7ae57f7c",
+    "url": "https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t72",
     "usage": "Upstream Image/modules/config reference; routine CI builds only san-flavored",
     "kernel_inputs_match_current_upstream": true
   },
@@ -739,11 +743,11 @@
     "result": "Owner reports successful tablet boot and working dual boot; no per-feature measurements claimed"
   },
   "latest_verified_custom_build": {
-    "project_commit": "a2814615489e7dce748da6b66341adb632875af1",
-    "ci_url": "https://github.com/zhujunsan/tb323fu-linux/actions/runs/47125365226",
-    "patch_count": 31,
+    "project_commit": "60cced82d7f0809e499dc36426c300ab7ca6f371",
+    "ci_url": "https://github.com/zhujunsan/tb323fu-linux/actions/runs/48203378177",
+    "patch_count": 29,
     "kernel": "success",
     "device": "owner-tablet-booted",
-    "date": "2026-12-03"
+    "date": "2026-12-09"
   }
 }

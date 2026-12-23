@@ -520,6 +520,13 @@ module_current() {
 	[ "$have" = "$want" ]
 }
 
+boot_hash() {
+	local hash
+	hash=$(su_ "sha256sum /dev/block/by-name/$1" | cut -c1-64) || return 1
+	[ $DRY = 1 ] || [[ $hash =~ ^[0-9a-f]{64}$ ]] || return 1
+	printf '%s\n' "$hash"
+}
+
 step_wayback() {
 	head_ "wayback: Android's boot image in boot_b (1 min)"
 	cat <<'EOF'
@@ -527,23 +534,31 @@ The tablet always boots slot _a. boot_b is never booted, so it keeps a copy of y
 image; switching back to Android copies it into boot_a. Its SHA-256 goes into the Linux system,
 and every tool refuses to write unless boot_b still matches it.
 EOF
-	local a bb
-	a=$(su_ 'sha256sum /dev/block/by-name/boot_a' | cut -c1-64)
-	bb=$(su_ 'sha256sum /dev/block/by-name/boot_b' | cut -c1-64)
+	local a bb pending
+	a=$(boot_hash boot_a) || { warn "cannot read boot_a (root for Shell?)"; return 1; }
+	bb=$(boot_hash boot_b) || { warn "cannot read boot_b (root for Shell?)"; return 1; }
 	say "  boot_a ${a:-<hash>}"; say "  boot_b ${bb:-<hash>}"
-	[ $DRY = 1 ] || [ ${#a} = 64 ] || { warn "cannot read boot_a (root for Shell?)"; return 1; }
-	if [ $DRY = 1 ] || [ "$a" != "$bb" ]; then
-		say "boot_b does not hold the Android boot image running now: copy boot_a into boot_b."
+	[ "$(st_get done_wayback)" != 1 ] || st_set done_wayback 0 || return 1
+	pending=$(st_get boot_b_pending)
+	if [ $DRY = 1 ] || [ "$a" != "$bb" ] || [ "$pending" = 1 ]; then
+		local prepare=(bash "$repo/android/install-module.sh" prepare-boot-b)
+		if [ "$pending" = 1 ]; then
+			warn "the last boot_b write was not confirmed, even if the hashes now match"
+			prepare+=(--rewrite)
+		fi
+		say "Copy the running Android boot image from boot_a into boot_b."
 		warn "this WRITES boot_b (never booted; nothing that boots changes)"
 		undo "not needed; your EDL dump also has boot_a.img and boot_b.img"
 		confirm "WRITE BOOT_B" || return 1
+		st_set boot_b_pending 1 || return 1
 		if [ "$NONINTERACTIVE" = 1 ]; then
-			run bash "$repo/android/install-module.sh" prepare-boot-b <<< yes || return 1
+			run "${prepare[@]}" <<< yes || return 1
 		else
 			say "  (android/install-module.sh asks once more: type yes)"
-			run bash "$repo/android/install-module.sh" prepare-boot-b || return 1
+			run "${prepare[@]}" || return 1
 		fi
-		[ $DRY = 1 ] || bb=$(su_ 'sha256sum /dev/block/by-name/boot_b' | cut -c1-64)
+		bb=$(boot_hash boot_b) && [ "$bb" = "$a" ] || { warn "cannot verify the Android backup in boot_b"; return 1; }
+		st_set boot_b_pending 0 || return 1
 	else say "boot_b = boot_a: the way back is in place."; fi
 	[ $DRY = 1 ] && bb='<sha256 of boot_b>'
 	if [ $DRY = 1 ] || ! module_installed; then
@@ -554,18 +569,18 @@ EOF
 		say "The installed 'Switch to Linux' module is an older version: updating it (active after Android's next start)."
 		run bash "$repo/android/install-module.sh" install || return 1
 	else say "Switch to Linux module: installed."; fi
-	run mkdir -p "$WORK/config"
-	[ $DRY = 1 ] || printf '%s\n' "$bb" > "$WORK/config/android-boot.sha256"
-	st_set android_sha "$bb"
+	run mkdir -p "$WORK/config" || return 1
+	[ $DRY = 1 ] || printf '%s\n' "$bb" > "$WORK/config/android-boot.sha256" || return 1
+	st_set android_sha "$bb" || return 1
 	say "Android boot hash -> $WORK/config/android-boot.sha256"
 
 	local stock=${STOCK_BOOT:-}
 	if [ -n "$stock" ]; then
 		stock=$(win2wsl "$stock")
 		[ $DRY = 1 ] || [ "$(sha "$stock")" = "$bb" ] || { warn "$stock is not the image in boot_b -- leave STOCK_BOOT empty to read boot_b"; return 1; }
-		run cp "$stock" "$WORK/stock-boot.img"
+		run cp "$stock" "$WORK/stock-boot.img" || return 1
 	elif [ $DRY = 1 ] || [ ! -s "$WORK/stock-boot.img" ] || [ "$(sha "$WORK/stock-boot.img")" != "$bb" ]; then
-		su_ "dd if=/dev/block/by-name/boot_b of=$T/stock-boot.img bs=1048576 2>/dev/null && chmod 644 $T/stock-boot.img"
+		su_ "dd if=/dev/block/by-name/boot_b of=$T/stock-boot.img bs=1048576 2>/dev/null && chmod 644 $T/stock-boot.img" || return 1
 		run adb pull $T/stock-boot.img "$WORK/stock-boot.img" || return 1
 		su_ "rm -f $T/stock-boot.img"
 	fi
@@ -618,7 +633,23 @@ check_sums() {
 	done
 }
 kernel_files() { local i; i=$(cd "$WORK/kernel" 2>/dev/null && ls Image-tb323fu-t* 2>/dev/null | grep -v '\.gz$' | sort -V | tail -1); [ -n "$i" ] && echo "$i"; }
-deb_files() { [ -f "$WORK/debs/SHA256SUMS" ] && awk '{sub(/^\*/, "", $2); print $2}' "$WORK/debs/SHA256SUMS" | grep '^tb323fu-.*\.deb$'; }
+# Keep API downloads, browser imports and checksum checks on the same set.
+# The experimental PipeWire plugins are separate, distribution-specific installs.
+deb_wanted() {
+	case $1 in
+	tb323fu-libcamera_*.deb) return 1 ;;
+	tb323fu-*.deb) return 0 ;;
+	*) return 1 ;;
+	esac
+}
+deb_files() {
+	local name
+	[ -f "$WORK/debs/SHA256SUMS" ] || return 1
+	awk '{sub(/^\*/, "", $2); print $2}' "$WORK/debs/SHA256SUMS" |
+		while read -r name; do
+			if deb_wanted "$name"; then echo "$name"; fi
+		done
+}
 # more files of the kernel release that the distribution module asks for (DISTRO_KERNEL_ASSETS, glob patterns)
 kernel_extra_wanted() { local p; for p in ${DISTRO_KERNEL_ASSETS:-}; do case $1 in $p) return 0 ;; esac; done; return 1; }
 kernel_extra_files() {
@@ -642,7 +673,7 @@ fetch_api() {
 	if [ $DRY = 1 ]; then
 		say "  [dry-run] curl https://api.github.com/repos/$REPO_SLUG/releases (with your GitHub login if there is one)"
 		say "  [dry-run] download Image-tb323fu-tNN + SHA256SUMS of the newest kernel-t* into $WORK/kernel"
-		say "  [dry-run] download tb323fu-*.deb + SHA256SUMS of the newest helper-v* into $WORK/debs"
+		say "  [dry-run] download tb323fu-*.deb (except tb323fu-libcamera) + SHA256SUMS of the newest helper-v* into $WORK/debs"
 		return 0
 	fi
 	gh_api "$auth" -o "$json" "https://api.github.com/repos/$REPO_SLUG/releases?per_page=50" || return 1
@@ -657,7 +688,8 @@ fetch_api() {
 			name=${line%%$'\t'*}; url=${line#*$'\t'}
 			case $kind:$name in
 			kernel:SHA256SUMS|kernel:Image-tb323fu-t*[0-9]) want=1 ;;
-			helper:SHA256SUMS|helper:tb323fu-*.deb) want=1 ;;
+			helper:SHA256SUMS) want=1 ;;
+			helper:*) want=0; deb_wanted "$name" && want=1 ;;
 			kernel:*) want=0; kernel_extra_wanted "$name" && want=1 ;;
 			*) want=0 ;;
 			esac
@@ -678,7 +710,7 @@ Download these files in your browser:
   https://github.com/$REPO_SLUG/releases
   - from the newest "kernel-t.." release: Image-tb323fu-tNN (not the .gz) and SHA256SUMS${DISTRO_KERNEL_ASSETS:+
     and, for $DISTRO_TITLE: $DISTRO_KERNEL_ASSETS}
-  - from the newest "helper-v.." release: every tb323fu-*.deb and its SHA256SUMS
+  - from the newest "helper-v.." release: SHA256SUMS and every tb323fu-*.deb except tb323fu-libcamera_*.deb
     (the browser may call the second one "SHA256SUMS (1)"; that is fine)
 They are looked for in $dl.
 EOF
@@ -1011,32 +1043,44 @@ step_write() {
 	fi
 	say "1) copy the packed image to the tablet ($T, a few minutes)"
 	run adb push "$gz" $T/tb323fu-root.img.gz || return 1
-	got=$(su_ "sha256sum $T/tb323fu-root.img.gz" | cut -c1-64)
+	got=$(su_ "sha256sum $T/tb323fu-root.img.gz" | cut -c1-64) || { warn "cannot check the packed copy"; drop_copy; return 1; }
 	[ $DRY = 1 ] || [ "$got" = "$gsha" ] || { warn "the copy on the tablet is damaged; run this step again"; drop_copy; return 1; }
 	say "2) unpack it into $part ($ROOT_PARTLABEL); 5-15 min on a card, less on the internal storage"
 	warn "this OVERWRITES $part (the $ROOT_PARTLABEL partition on $WHERE)"
 	if [ "$TARGET" = sd ]; then undo "nothing on the tablet itself changes; to clear the card: Android Settings -> Storage -> Format"
 	else undo "only $ROOT_PARTLABEL changes; Android and the other partitions are not touched"; fi
 	confirm "WRITE" || { drop_copy; return 1; }
-	out=$(su_ "zcat $T/tb323fu-root.img.gz | dd of=$part bs=4194304 conv=fsync 2>&1 | tail -1")
+	[ "$(st_get done_write)" != 1 ] || st_set done_write 0 || return 1
+	[ -z "$(st_get written_sha)" ] || st_set written_sha "" || return 1
+	out=$(su_ "set -o pipefail || exit 1; zcat $T/tb323fu-root.img.gz | dd of=$part bs=4194304 conv=fsync 2>&1") ||
+		{ warn "could not unpack or write the root image: $out"; drop_copy; return 1; }
 	say "  $out"
 	say "3) read it back and compare (a few minutes)"
-	got=$(su_ "head -c $ibytes $part | sha256sum" | cut -c1-64)
+	got=$(su_ "set -o pipefail || exit 1; head -c $ibytes $part | sha256sum" | cut -c1-64) ||
+		{ warn "cannot read back the root image"; drop_copy; return 1; }
 	[ $DRY = 1 ] || [ "$got" = "$isha" ] || { warn "what is on $WHERE differs from the image; run this step again"; drop_copy; return 1; }
 	drop_copy
-	st_set written_sha "$isha"
+	st_set written_sha "$isha" || return 1
 	say "the root is on $WHERE."
+}
+
+write_boot_a() {
+	local got
+	# A matching readback alone does not tell us whether fsync succeeded.
+	got=$(su_ "dd if=$1 of=/dev/block/by-name/boot_a bs=1048576 conv=fsync 2>/dev/null && sync && sha256sum /dev/block/by-name/boot_a" | cut -c1-64) || return 1
+	[ $DRY = 1 ] || [ "$got" = "$2" ]
 }
 
 step_boot() {
 	head_ "boot: write the Linux boot image to boot_a and start Linux (1 min)"
-	local hash img=$LINUX_BOOT_IMG want bb got
+	local hash img=$LINUX_BOOT_IMG want bb
 	hash=$(st_get android_sha); want=$(st_get linux_boot_sha)
+	[ "$(st_get boot_b_pending)" != 1 ] || { warn "unconfirmed boot_b write -- run the wayback step again"; return 1; }
 	[ $DRY = 1 ] && { hash=${hash:-'<sha256 of boot_b>'}; want=${want:-x}; }
 	[ -n "$hash" ] || { warn "no Android boot hash (wayback step)"; return 1; }
 	[ $DRY = 1 ] || { [ -s "$img" ] && [ "$(sha "$img")" = "$want" ]; } || { warn "no $img (bootimg step)"; return 1; }
 	[ $DRY = 1 ] || [ "$(st_get written_sha)" = "$(st_get root_img_sha)" ] || warn "the root image has not been written to $WHERE (write step)"
-	bb=$(su_ 'sha256sum /dev/block/by-name/boot_b' | cut -c1-64)
+	bb=$(boot_hash boot_b) || { warn "cannot read boot_b"; return 1; }
 	[ $DRY = 1 ] || [ "$bb" = "$hash" ] || { warn "boot_b no longer holds the recorded Android image -- run the wayback step"; return 1; }
 	say "Copying the image to the tablet and staging it for the Switch to Linux module (only /data/adb changes) ..."
 	run bash "$repo/android/install-module.sh" stage "$img" || return 1
@@ -1048,14 +1092,19 @@ Now boot_a gets the Linux boot image; then the tablet restarts into Linux. Andro
 EOF
 	undo "if Linux does not start: hold volume up + volume down 10 s; if nothing reacts: power + volume down to force it off, then docs/recovery.md (EDL, LTBox Flash Partitions boot_a <- your Android boot image)"
 	confirm "FLASH BOOT_A" || return 1
-	got=$(su_ "dd if=/data/adb/tb323fu/linux.img of=/dev/block/by-name/boot_a bs=1048576 conv=fsync 2>/dev/null; sync; sha256sum /dev/block/by-name/boot_a" | cut -c1-64)
-	if [ $DRY = 0 ] && [ "$got" != "$want" ]; then
-		warn "boot_a does not match after writing -- putting Android back from boot_b, not rebooting"
-		got=$(su_ "dd if=/dev/block/by-name/boot_b of=/dev/block/by-name/boot_a bs=1048576 conv=fsync 2>/dev/null; sync; sha256sum /dev/block/by-name/boot_a" | cut -c1-64)
-		[ "$got" = "$hash" ] && say "boot_a holds Android again" || warn "boot_a is neither image: do NOT reboot; get help (docs/recovery.md)"
+	# An interrupted or failed explicit retry must not be skipped on resume.
+	[ "$(st_get done_boot)" != 1 ] || st_set done_boot 0 || return 1
+	[ -z "$(st_get boot_written)" ] || st_set boot_written "" || return 1
+	if ! write_boot_a /data/adb/tb323fu/linux.img "$want"; then
+		warn "boot_a write or verification failed -- putting Android back from boot_b, not rebooting"
+		if write_boot_a /dev/block/by-name/boot_b "$hash"; then
+			say "boot_a holds Android again"
+		else
+			warn "could not verify the Android restore to boot_a: do NOT reboot; get help (docs/recovery.md)"
+		fi
 		return 1
 	fi
-	st_set boot_written "$want"
+	st_set boot_written "$want" || return 1
 	say "boot_a = Linux (${want:0:16}...)"
 	yesno "restart into Linux now?" && run adb reboot
 	return 0

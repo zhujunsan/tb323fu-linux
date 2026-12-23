@@ -1,5 +1,14 @@
 # san-flavored kernel versions
 
+## 0.9.0 (2026-12-23)
+
+[Kernel t72](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t72)
+uses 237 upstream patches on Linux v7.3. All 29 San patches remain in the
+series. The MST v10 backport updates dock handling. Patch 0250 disables
+periodic CPUCP vote reads by default while retaining San memlat tuning.
+Patches 0249, 0251 and 0252 limit rear camera gain and improve lens resume
+and settling. Device validation is pending.
+
 ## 0.8.0 (2026-12-09)
 
 Updates to [kernel-t71](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t71)
