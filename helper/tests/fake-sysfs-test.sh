@@ -42,8 +42,13 @@ mk $G/min_freq 160000000; mk $G/max_freq 1200000000
 mk $G/available_frequencies "160000000 461000000 726000000 1200000000"
 # USB
 mk /sys/bus/platform/devices/a600000.usb/power/wakeup disabled
-mk /sys/bus/spi/devices/spi0.0/power/wakeup disabled
 mk /sys/kernel/config/usb_gadget/g1/UDC a600000.usb; mkdir -p $R/sys/class/udc/a600000.usb
+# Touch: another SPI device also has a wakeup switch and sorts first.
+SPI=/sys/bus/spi/devices
+mk $SPI/spi0.0/power/wakeup enabled; mk $SPI/spi3.0/power/wakeup enabled
+mkdir -p "$R/sys/bus/spi/drivers/spidev" "$R/sys/bus/spi/drivers/NVT-ts-spi"
+ln -s ../../drivers/spidev "$R$SPI/spi0.0/driver"
+ln -s ../../drivers/NVT-ts-spi "$R$SPI/spi3.0/driver"
 # Android
 mk /etc/android-boot.sha256 "$(printf '%064d' 7)"
 mkdir -p $R/usr/local/sbin && printf '#!/bin/sh\necho "fake back-to-android $1" > %s/android-called\n' "$R" > $R/usr/local/sbin/back-to-android && chmod +x $R/usr/local/sbin/back-to-android
@@ -112,16 +117,33 @@ check "start lowered first" $B/charge_control_start_threshold 50
 $C charge-limit 10 2>/dev/null && bad "charge limit 10 accepted" || ok "charge limit 10 refused"
 $C bypass on && check "bypass holds at capacity" $B/charge_control_end_threshold 62
 $C --json battery | grep -q '"State": "charging"' && ok "bypass on, 1.5 A still flowing: charging" || bad "bypass transition state"
-mk $B/current_now 185000	# firmware still says Charging (t26)
-$C --json battery | grep -q '"State": "bypass"' && ok "bypass on, 185 mA: bypass" || bad "bypass state"
-mk $B/current_now 1500000
+# Charge Limit Bypass: battmgr still says Charging (t26), with 5 V in and no UCSI contract.
+UB=/sys/class/power_supply/qcom-battmgr-usb
+mk $U/voltage_now 0; mk $U/current_max 0
+mk $UB/type USB; mk $UB/online 1; mk $UB/usb_type "C [PD] PD_PPS"
+mk $UB/voltage_now 5000000; mk $UB/current_now 1800000; mk $B/current_now 185000
+bat=$($C --json battery)
+echo "$bat" | grep -q '"BypassMethodActive": "limit"' && ok "auto without the current knob: limit" || bad "bypass method"
+echo "$bat" | grep -q '"Status": "Charging"' && ok "raw status still Charging" || bad "raw status"
+echo "$bat" | grep -q '"State": "bypass"' && ok "bypass on, 185 mA: bypass" || bad "bypass state"
+echo "$bat" | grep -q '"InputVoltageMv": 5000' && ok "5 V input" || bad "5 V input"
+echo "$bat" | grep -Fq '"ChargerContract": "PD · 5.0 V in · ~9 W"' && ok "5 V measured, not negotiated" || bad "5 V contract"
 $C bypass off && check "bypass off restores" $B/charge_control_end_threshold 60
+$C --json battery | grep -q '"State": "bypass"' && ok "185 mA at or above the limit: held" || bad "held at limit"
+mk $B/current_now 1500000
 # charge current limit (series 0132): Bypass = limit 100 %, a small charge current
+mk $UB/voltage_now 9000000
 mk $B/constant_charge_current 8400000; mk $B/constant_charge_current_max 12400000
 $C bypass on && check "current bypass: limit 100" $B/charge_control_end_threshold 100
 check "current bypass starts at the full current" $B/constant_charge_current 12400000
 waitfor $B/constant_charge_current 100000 && ok "current bypass: 100 mA once charging" || bad "current bypass did not lower the current"
-$C --json battery | grep -q '"ChargeLimit": 60' && ok "current bypass shows the saved limit" || bad "current bypass limit shown"
+mk $B/current_now 90000
+bat=$($C --json battery)
+echo "$bat" | grep -q '"BypassMethodActive": "current"' && ok "auto with the current knob: current" || bad "current bypass method"
+echo "$bat" | grep -q '"InputVoltageMv": 9000' && ok "9 V input" || bad "9 V input"
+echo "$bat" | grep -q '"State": "bypass"' && ok "current bypass at 90 mA" || bad "current bypass state"
+echo "$bat" | grep -q '"ChargeLimit": 60' && ok "current bypass shows the saved limit" || bad "current bypass limit shown"
+mk $B/current_now 1500000
 $C bypass current 300 && check "bypass current while on" $B/constant_charge_current 300000
 $C bypass current 0 2>/dev/null && bad "bypass current 0 accepted" || ok "bypass current 0 refused"
 $C bypass method limit && check "method limit while on: limit = capacity" $B/charge_control_end_threshold 62
@@ -142,9 +164,7 @@ $C bypass method current 2>/dev/null && bad "method current without the kernel k
 $C bypass current 100 >/dev/null
 $C --json versions | grep -q '"SeriesTag": "t51"' && ok "series tag from the kernel release" || bad "series tag"
 # PD/PPS charger: UCSI reports no contract, battmgr measures the input
-mk $U/voltage_now 0; mk $U/current_max 0
-UB=/sys/class/power_supply/qcom-battmgr-usb
-mk $UB/type USB; mk $UB/online 1; mk $UB/usb_type "Unknown SDP DCP CDP ACA C PD PD_DRP [PD_PPS] BrickID"
+mk $UB/usb_type "Unknown SDP DCP CDP ACA C PD PD_DRP [PD_PPS] BrickID"
 mk $UB/voltage_now 9192000; mk $UB/current_now 4310000
 $C --json battery | grep -q '"ChargerContract": "PPS · 9.2 V in · ~40 W"' && ok "measured contract" || bad "measured contract"
 $C --json battery | grep -q '"ChargerAdapter": "PD_PPS"' && ok "adapter PPS" || bad "adapter"
@@ -159,14 +179,33 @@ mk $B/state_of_health 97
 $C --json battery | grep -q '"StateOfHealth": 97' && ok "state of health" || bad "state of health"
 mk /run/tb323fu-fake-clock "mon 06:30"
 $C battery full-by 07:00 mon,tue && waitfor $B/charge_control_end_threshold 100 && ok "full by 07:00 at 06:30: limit 100" || bad "full by did not raise the limit"
+$C charge-limit 10 2>/dev/null && bad "charge limit 10 accepted during full by" || ok "charge limit 10 refused during full by"
+check "rejected limit keeps full by at 100" $B/charge_control_end_threshold 100
 $C --json battery | grep -q '"ChargeLimit": 60' && ok "ChargeLimit still shows the configured 60" || bad "ChargeLimit during full by"
 $C --json battery | grep -q '"FullByActive": true' && ok "FullByActive" || bad "FullByActive"
 mk /run/tb323fu-fake-clock "mon 09:30"
 waitfor $B/charge_control_end_threshold 60 && ok "two hours after the target: limit back to 60" || bad "full by did not end"
+check "full by restores the recharge gap" $B/charge_control_start_threshold 50
+mk /run/tb323fu-fake-clock "tue 06:30"
+waitfor $B/charge_control_end_threshold 100 && ok "Tuesday full by" || bad "full by did not start on Tuesday"
+$C charge-limit 70 && check "manual limit during full by" $B/charge_control_end_threshold 70
+sleep 6
+check "manual limit survives the next poll" $B/charge_control_end_threshold 70
+$C --json battery | grep -q '"FullByActive": false' && ok "manual limit ends this window" || bad "manual limit lost"
+$C thermal profile performance && check "performance Bypass holds at capacity" $B/charge_control_end_threshold 62
+sleep 6
+$C thermal profile default && check "leaving performance restores the manual limit" $B/charge_control_end_threshold 70
+sleep 6; check "manual limit survives a poll after Bypass" $B/charge_control_end_threshold 70
+$C battery full-by 07:30 mon,tue && check "a new schedule replaces the override" $B/charge_control_end_threshold 100
+$C charge-limit 70 && check "override the new window" $B/charge_control_end_threshold 70
 mk /run/tb323fu-fake-clock "wed 06:30"
-sleep 6; check "not on Wednesday" $B/charge_control_end_threshold 60
+sleep 6; check "not on Wednesday" $B/charge_control_end_threshold 70
+mk /run/tb323fu-fake-clock "mon 06:30"
+waitfor $B/charge_control_end_threshold 100 && ok "next Monday full by" || bad "manual limit cancelled the schedule"
 $C battery full-by 7:75 2>/dev/null && bad "bad time accepted" || ok "bad time refused"
 $C battery full-by off && grep -q 'full_by = ""' $R/etc/tb323fu/helper.toml && ok "full by off persisted" || bad "full by off"
+check "full by off restores the manual limit" $B/charge_control_end_threshold 70
+$C charge-limit 60 >/dev/null
 
 $C torch on && check "torch on at default level" /sys/class/leds/white:flash/brightness 96
 $C torch level 40 && check "torch level while on" /sys/class/leds/white:flash/brightness 40
@@ -270,7 +309,13 @@ $C memory zram off 2>/dev/null && bad "zram off without the platform unit accept
 $C memory zram size 100 2>/dev/null && bad "zram size 100 accepted" || ok "zram size 100 refused"
 
 $C usb wake on && check "usb wake" /sys/bus/platform/devices/a600000.usb/power/wakeup enabled
-$C touch tap-to-wake on && check "double tap to wake" /sys/bus/spi/devices/spi0.0/power/wakeup enabled
+check "double tap to wake off by default" $SPI/spi3.0/power/wakeup disabled
+check "startup leaves the other SPI device alone" $SPI/spi0.0/power/wakeup enabled
+mk $SPI/spi0.0/power/wakeup disabled
+$C touch tap-to-wake on || bad "could not enable double tap to wake"
+check "double tap to wake" $SPI/spi3.0/power/wakeup enabled
+$C --json touch | grep -q '"TapToWake": true' && ok "touch wake readback" || bad "touch wake readback"
+check "touch setting leaves the other SPI device alone" $SPI/spi0.0/power/wakeup disabled
 $C usb charger-wake off && check "charger wake off (battery)" $B/power/wakeup disabled
 check "charger wake off (UCSI source)" $U/power/wakeup disabled
 $C usb charger-wake on && check "charger wake on" $U/power/wakeup enabled
@@ -302,7 +347,8 @@ restart() {
 	for i in 1 2 3 4 5 6 7 8 9 10; do $BIN/tb323fu-ctl --session versions >/dev/null 2>&1 && break; sleep 0.3; done
 }
 echo disabled > $R/sys/bus/platform/devices/a600000.usb/power/wakeup; echo disabled > $R$U/power/wakeup
-echo disabled > $R/sys/bus/spi/devices/spi0.0/power/wakeup
+mv "$R$SPI/spi3.0" "$R$SPI/spi5.0"
+echo disabled > "$R$SPI/spi5.0/power/wakeup"
 echo 1 > $R/sys/devices/system/cpu/cpufreq/boost
 echo 1 > $R$P/idle_refresh_policy; echo 1000 > $R$P/idle_refresh_ms60; echo 5000 > $R$P/idle_refresh_ms30
 echo 160000000 > $R$G/min_freq; echo 50000 > $R$Q/trip_point_8_temp; echo 99 > $R$L/brightness
@@ -311,7 +357,8 @@ mk $T/thermal_zone58/temp 50000
 restart
 check "restart re-applies charge limit" $B/charge_control_end_threshold 60
 check "restart re-applies usb wake" /sys/bus/platform/devices/a600000.usb/power/wakeup enabled
-check "restart re-applies double tap to wake" /sys/bus/spi/devices/spi0.0/power/wakeup enabled
+check "restart re-applies double tap to wake on a new bus" $SPI/spi5.0/power/wakeup enabled
+check "restart leaves the other SPI device alone" $SPI/spi0.0/power/wakeup disabled
 check "restart re-applies CPU boost off" /sys/devices/system/cpu/cpufreq/boost 0
 check "restart re-applies the refresh policy" $P/idle_refresh_policy 2
 check "restart re-applies the idle timings" $P/idle_refresh_ms60 3000
@@ -329,7 +376,12 @@ $C thermal profile default >/dev/null && grep -q "bypass_declined = false" $R/et
 : > $R/dev/input/event5
 $C reload && [ "$(gain 5)" = "15006000ff7f0000" ] && ok "Reload re-applies vibration strength" || bad "vibration after Reload: $(gain 5)"
 $C bypass on && check "Bypass on" $B/charge_control_end_threshold 62
+# A kernel without the gesture has the touchscreen but no wakeup switch.
+rm "$R$SPI/spi5.0/power/wakeup"
+$C touch tap-to-wake off 2>/dev/null && bad "missing touch wake switch accepted" || ok "missing touch wake switch refused"
 restart
+$C touch 2>/dev/null && bad "Touch without a wakeup switch" || ok "no Touch without a wakeup switch"
+check "no touch wake fallback to unrelated SPI" $SPI/spi0.0/power/wakeup disabled
 check "restart keeps Bypass holding at the capacity" $B/charge_control_end_threshold 62
 $C bypass off && check "Bypass off after the restart restores the limit" $B/charge_control_end_threshold 60
 echo '= broken' >> $R/etc/tb323fu/helper.toml

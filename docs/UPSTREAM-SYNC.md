@@ -33,8 +33,9 @@ CI covers source audit, helper workspace tests, packaging regression and an
 san-flavored build on san-flavored pushes. Baseline rebuilding is opt-in
 for explicit investigations, not a gate for routine builds. Record the last green
 source revision so that pending updates are not mistaken for validated builds.
-Scheduled upstream detection is not yet implemented. Device validation is
-tracked separately and recorded in the release notes.
+The project [maintenance Skill](../.agents/skills/y700-upstream-sync/SKILL.md)
+defines scheduled read-only checks and explicitly authorized rollout steps.
+Device validation is tracked separately and recorded in the release notes.
 
 ## Device rollout
 

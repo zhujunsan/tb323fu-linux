@@ -6,11 +6,12 @@
 #
 #   kernel/initramfs/build.sh -k KBUILD_OUT -b BUSYBOX [-m MODULES_DIR] [-f FIRMWARE_ROOT] [-u] [options] OUT.cpio.gz
 #
-#   -k  kernel build directory (make O=...): usr/gen_init_cpio and (without
-#       -m) the early modules come from it (build the modules first: make modules)
+#   -k  kernel build directory (make O=...): scripts/gen_init_cpio (usr/ on
+#       older kernels) and, without -m, the early modules come from it
+#       (build the modules first with make modules)
 #   -m  the kernel's whole installed modules tree, MODULES_DIR =
 #       <INSTALL_MOD_PATH>/lib/modules/<release> (make modules_install
-#       INSTALL_MOD_STRIP=1, out-of-tree modules in extra/, depmod -b run:
+#       INSTALL_MOD_STRIP=1, snd-soc-aw882xx in extra/, depmod -b run:
 #       modules.dep must be there). It goes into the image as one squashfs,
 #       /lib/modules/<release>.sqfs (xz; needs mksquashfs), which init mounts
 #       and moves into the chosen root: the roots then need no modules of
@@ -53,7 +54,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-kout= busybox= moddir= fwroot= regdb=/lib/firmware android= font= cc= list= usbshell=
+kout='' busybox='' moddir='' fwroot='' regdb=/lib/firmware android='' font='' cc='' list='' usbshell=''
 while getopts k:b:m:f:r:a:F:c:l:u o; do case $o in
 	k) kout=$OPTARG ;; b) busybox=$OPTARG ;; m) moddir=$OPTARG ;; f) fwroot=$OPTARG ;; r) regdb=$OPTARG ;;
 	a) android=$OPTARG ;; F) font=$OPTARG ;; c) cc=$OPTARG ;; l) list=$OPTARG ;; u) usbshell=1 ;;
@@ -63,7 +64,7 @@ shift $((OPTIND - 1)); out=${1:?output .cpio.gz}
 if [ -z "$cc" ]; then
 	if [ "$(uname -m)" = aarch64 ]; then cc=cc; else cc=aarch64-linux-gnu-gcc; fi
 fi
-strip=${cc%gcc}strip; command -v "$strip" >/dev/null || strip=strip
+strip=${cc%gcc}strip; command -v "$strip" >/dev/null || strip='strip'
 
 st=$(mktemp -d); trap 'rm -rf "$st"' EXIT
 mkdir -p "$st/modules" "$st/fw"
@@ -85,12 +86,19 @@ if [ -n "$moddir" ]; then
 	for m in $early; do
 		grep -q -E "(^|/)$m\.ko:" "$moddir/modules.dep" || { echo "$m.ko is not in $moddir/modules.dep" >&2; exit 1; }
 	done
+	# The root loads the speaker driver, not init. Follow depmod's path: the
+	# out-of-tree module need not be in extra/ and may be compressed.
+	amp=$(grep -m1 -E '^([^:/]+/)*snd[-_]soc[-_]aw882xx\.ko(\.(gz|xz|zst))?:' "$moddir/modules.dep") || {
+		echo "snd-soc-aw882xx.ko is not in $moddir/modules.dep (install the speaker driver and rerun depmod -b)" >&2; exit 1; }
+	amp=${amp%%:*}
+	[ -f "$moddir/$amp" ] || { echo "missing $moddir/$amp (listed in $moddir/modules.dep)" >&2; exit 1; }
 	for l in build source; do [ -e "$moddir/$l" ] || [ -L "$moddir/$l" ] && { echo "$moddir/$l: remove the build tree links first" >&2; exit 1; }; done
 	command -v mksquashfs >/dev/null || { echo "needs mksquashfs (squashfs-tools)" >&2; exit 1; }
 	# fixed times: the same tree gives the same image
 	mksquashfs "$moddir" "$st/modules.sqfs" -comp xz -all-root -no-xattrs -noappend -quiet \
 		-mkfs-time 0 -all-time 0 > /dev/null
-	echo "modules image: $rel.sqfs, $(find "$moddir" -name '*.ko' | wc -l) modules, $(stat -c %s "$st/modules.sqfs") bytes" >&2
+	count=$(find "$moddir" -name '*.ko' -o -name '*.ko.gz' -o -name '*.ko.xz' -o -name '*.ko.zst' | wc -l)
+	echo "modules image: $rel.sqfs, $count modules, $(stat -c %s "$st/modules.sqfs") bytes" >&2
 else
 	for m in $early; do
 		f=$(find "$kout" -name "$m.ko" -print -quit)
@@ -146,13 +154,16 @@ L="$st/initramfs.list"
 	(cd "$st/fw" && find . -type f | sed 's|^\./||' | sort) | while read -r f; do echo "file /lib/firmware/$f $st/fw/$f 0644 0 0"; done
 } > "$L"
 
-gic="$kout/usr/gen_init_cpio"
+gic="$kout/scripts/gen_init_cpio"
+if [ ! -x "$gic" ]; then gic="$kout/usr/gen_init_cpio"; fi
 # the kernel builds it only for list/directory initramfs sources; else build it
 # here from the source tree the build directory points to
-if [ ! -x "$gic" ] && [ -f "$kout/source/usr/gen_init_cpio.c" ]; then
-	gic="$st/gen_init_cpio"; ${HOSTCC:-cc} -O2 -o "$gic" "$kout/source/usr/gen_init_cpio.c"
-fi
-[ -x "$gic" ] || { echo "no $kout/usr/gen_init_cpio (build the kernel once, or cc -o it from usr/gen_init_cpio.c)" >&2; exit 1; }
+for dir in scripts usr; do
+	[ ! -x "$gic" ] || break
+	[ -f "$kout/source/$dir/gen_init_cpio.c" ] || continue
+	gic="$st/gen_init_cpio"; ${HOSTCC:-cc} -O2 -o "$gic" "$kout/source/$dir/gen_init_cpio.c"
+done
+[ -x "$gic" ] || { echo "no gen_init_cpio in $kout/{scripts,usr} or source in $kout/source/{scripts,usr}" >&2; exit 1; }
 "$gic" "$L" | gzip -9 > "$out"
 echo "initramfs: $out ($(stat -c %s "$out") bytes, USB root shell: $([ -n "$usbshell" ] && echo on || echo off))"
 if [ -n "$list" ]; then

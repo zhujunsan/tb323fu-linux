@@ -44,6 +44,7 @@ else
 fi
 cd "$src"
 make_args=(ARCH=arm64 LLVM=-18 O="$kout" LOCALVERSION=)
+export LIBCLANG_PATH=${LIBCLANG_PATH:-/usr/lib/llvm-18/lib}
 if [ "${USE_CCACHE:-0}" = 1 ]; then
   command -v ccache >/dev/null
   export CCACHE_DIR=${CCACHE_DIR:-$repo/out/ccache-$profile}
@@ -56,6 +57,7 @@ fi
 jobs=${BUILD_JOBS:-$(nproc)}
 case "$jobs" in ''|*[!0-9]*|0) echo 'BUILD_JOBS must be a positive integer' >&2; exit 2 ;; esac
 echo "Build profile=$profile jobs=$jobs ccache=${USE_CCACHE:-0}"
+make "${make_args[@]}" rustavailable
 make "${make_args[@]}" defconfig
 fragments=(arch/arm64/configs/kaanapali-oneplus-infiniti_defconfig)
 for f in baldur baldur-display baldur-netfilter baldur-extra; do fragments+=("$repo/kernel/config/$f.fragment"); done
@@ -73,6 +75,8 @@ else
 fi
 scripts/config --file "$kout/.config" --set-str LOCALVERSION "$localversion" --disable LOCALVERSION_AUTO --set-str INITRAMFS_SOURCE ''
 make "${make_args[@]}" olddefconfig
+grep -qx 'CONFIG_RUST=y' "$kout/.config"
+grep -qx 'CONFIG_ANDROID_BINDER_IPC_RUST=y' "$kout/.config"
 if [ "$profile" = san-flavored ]; then
   grep -qx 'CONFIG_SECURITY_APPARMOR=y' "$kout/.config"
   grep -qx 'CONFIG_HID_MAGICMOUSE=m' "$kout/.config"
@@ -81,7 +85,8 @@ if [ "$profile" = san-flavored ]; then
     grep -qx "CONFIG_$symbol=y" "$kout/.config"
   done
 fi
-make "${make_args[@]}" -j"$jobs" Image qcom/kaanapali-lenovo-baldur-display.dtb modules headers_install
+make "${make_args[@]}" -j"$jobs" qcom/kaanapali-lenovo-baldur-display.dtb
+make "${make_args[@]}" -j"$jobs" Image modules headers_install
 make "${make_args[@]}" INSTALL_MOD_PATH="$mods" INSTALL_MOD_STRIP=1 modules_install
 # Separate build/install targets avoid a parallel build/install race.
 oot=$work/aw882xx
@@ -94,7 +99,9 @@ depmod -b "$mods" "$rel"
 while IFS= read -r -d '' module; do
   case "$(modinfo -F vermagic "$module")" in "$rel "*) ;; *) echo "vermagic mismatch: $module"; exit 1 ;; esac
 done < <(find "$mods/lib/modules/$rel" -name '*.ko' -print0)
-cc -O2 -o "$kout/usr/gen_init_cpio" usr/gen_init_cpio.c
+gic_dir=scripts
+[ -f scripts/gen_init_cpio.c ] || gic_dir=usr
+make "${make_args[@]}" "${gic_dir}_gen_init_cpio"
 bash "$repo/custom-build/scripts/build-initramfs.sh" -k "$kout" -b /bin/busybox -m "$mods/lib/modules/$rel" -c gcc \
   -l "$work/initramfs.list" "$work/initramfs.cpio.gz"
 scripts/config --file "$kout/.config" --set-str INITRAMFS_SOURCE "$work/initramfs.cpio.gz"

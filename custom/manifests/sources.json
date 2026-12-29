@@ -1,42 +1,28 @@
 {
   "upstream": {
     "repository": "joonhoekim/tb323fu-linux",
-    "commit": "39ab1c812b4d4d35b9e30f7d1ceba765caad4c3e"
+    "commit": "4224002df372aa4136b647a16d2a34522c04f0b2"
   },
   "linux": {
     "repository": "https://github.com/torvalds/linux.git",
-    "tag": "v7.3",
-    "commit": "c03c1a14507dfaf8b856c2608f9ac216021fc222"
+    "tag": "v7.4",
+    "commit": "87b69755cfd30f028f8f8822a7f1ea88036f7d88"
   },
   "downstream": {
     "repository": "bobsixsixsix-boop/legion-y700-gen5",
-    "commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
+    "commit": "37ab591c3b05f934805547b77df32ca6d92c5732"
   },
   "upstream_patch_sha256": {
-    "0001-arm64-dts-qcom-kaanapali-add-the-GPU-SMMU-node.patch": "42401966c62ac534fd076412d23253473fd5b63e624fc89094413e9eca3f4f98",
-    "0002-arm64-dts-qcom-kaanapali-Add-QFPROM-node.patch": "722ffe8a82b93f4fe2f5b76249d1e0c3c2fa86386eca8a7cb03a97863268b0fe",
-    "0003-arm64-dts-qcom-Add-GPU-support-for-Kaanapali.patch": "58f5b9c2ab7984ce790f6eb2e8744b47483fee08f170fd9f37611a47dc589666",
-    "0004-arm64-dts-qcom-kaanapali-Add-GPU-cooling.patch": "a30993812a2e1f58ac387a8e8b0d7879fefb01aa6f2200cbdc80417c8361121e",
-    "0005-arm64-dts-qcom-kaanapali-mtp-Enable-GPU.patch": "bccf2aea2cb354a84a670f26f61619bfdcad9066539fa5dff09b2479f1d950db",
-    "0006-arm64-dts-qcom-kaanapali-qrd-Enable-GPU.patch": "63e30b41fa15bff6003a8ccc66f6fd49be717ccc2efd5630d73ed9870d4e85e8",
-    "0007-drm-msm-DPU-DSI-and-MDSS-fixes-for-AA601-cmd-mode-DS.patch": "fa8c875792a5ca27f3164d7c35415eb310060c9e0bfefdbdd01615c98356b5d7",
+    "0007-drm-msm-DPU-DSI-and-MDSS-fixes-for-AA601-cmd-mode-DS.patch": "b6ab321cecdac9c26009f3e1bb3815dca78151c3c6008d696b24d63af43965cb",
     "0008-drm-msm-cmd-mode-DSC-1.2-fixes-for-DPU-13-Kaanapali.patch": "b9125ca15316235ebf81a6330751d9b72947153bf74acb42e3b5ce981bc314e0",
     "0009-clk-qcom-dispcc-kaanapali-solve-display-artifacts-at.patch": "c406142c60f2855d2b2f1bc90ccb0d818c5c93b92c464fc5863c902d8329844c",
-    "0010-drm-msm-adreno-A840-drop-IFPC-quirk-for-Infiniti-bri.patch": "b76f63ca32f93327e71cfb4713d30cc97747bf04df135bec6ec12fc219b516b6",
     "0011-arm64-configs-add-kaanapali-oneplus-infiniti_defconf.patch": "77d96d7fca1ff66c88c72032d122f310ef34c1f5211059ef9103a4ea85259228",
-    "0012-scsi-ufs-ufs-qcom-Enable-only-lane-clocks-in-lane-cl.patch": "e2b5d24935893131300c8d01fec2279b0a2953d19f1f4540f9d3431a1418ba95",
-    "0013-phy-qcom-mipi-csi2-Add-a-CSI2-MIPI-DPHY-driver.patch": "0e0fb25f696581437f333088a858ac536da24aad36d0b8e47bc3fbc6b9b0b521",
-    "0014-phy-core-Fix-race-condition-between-_of_phy_get-and-.patch": "cf59f474def9a7f6118efbaeeb77e635f11246c2393e983e7ecdd28aaebf2bfc",
-    "0015-phy-core-Add-phy_get_by_of_node.patch": "c4d580da2049f373704c96ffe56fc86073a562132a8045b8f4d1c9aae8b30499",
-    "0016-phy-core-Add-devm_phy_get_by_of_node.patch": "817f8719483fe113e5f8054b80881e65577dc858706e63c7acea8f4e2e030ad4",
-    "0017-phy-core-Add-missing-kerneldoc-colon-in-two-location.patch": "b8cbeb9396891401df4bb57995ce0e3d89fccf75a9dbabce1fe3d004dabd530e",
-    "0018-dt-bindings-phy-qcom-Add-CSI2-C-PHY-DPHY-schema.patch": "8aa24a69edcaf6332335b91376c1d7185bea2db6da69f5e8083cf641a15a4a6e",
     "0019-arm64-dts-qcom-kaanapali-add-the-second-DSI-controll.patch": "65ab3eda31ba59dd959a4473fe2b850e828f2b04dac0cd327f7e894ffd4e3880",
     "0020-drm-panel-nt36523-add-DSC-and-the-Lenovo-TB323FU-CSO.patch": "c3acca2bc457c0a3a10cd4e8f786c8085af495ffe9b1a059a8cfebd947731229",
     "0021-arm64-carry-a-devicetree-inside-the-kernel-image.patch": "1128b471f7e3048ad7790929c3a1a4cdda2b1ffecf79f090ae2fd8d7d80c15d7",
     "0022-arm64-paint-boot-progress-marks-into-the-bootloader-.patch": "24cfc04be4e0288fb0b33538d729d6039f3d42b7697cd88e486b48c10e8c39d0",
-    "0023-drm-msm-video-mode-DSC-at-10-bpc-make-DSI-and-the-DP.patch": "08b85820784bba6e35ee06b4ea65bc7cbdb831cafe0a90f2de80654d1da42a1c",
-    "0024-wifi-ath12k-PCI-pwrctrl-WCN7860-peach-17cb-110e.patch": "99cb62ac3a92f820bbc0f42c728acd2eabc491678a1473d3476206a70c2fbaff",
+    "0023-drm-msm-video-mode-DSC-at-10-bpc-make-DSI-and-the-DP.patch": "41f8e0860e6794541c30bf5bef9c9be07cd5980235831d9ee46f4361a8cc6ff3",
+    "0024-wifi-ath12k-PCI-pwrctrl-WCN7860-peach-17cb-110e.patch": "8bb0d682cf5e22a2e196bc445867bc2977cca197c9164da91f0c2a59a00105b8",
     "0025-Input-touchscreen-import-NT36536-host-download-SPI-d.patch": "8050b5ef880e4283e03f6b809490f1dbb44d72267189afeb44b6ca1e432d4bbf",
     "0026-input-touchscreen-NT36536-host-download-SPI-driver-N.patch": "96c5007c163182ff642dd89728f781865d5b40336b3738f72136625714af3132",
     "0027-input-nt36536-fixes-for-tb323fu.patch": "2ce1506e72ecb90efbfeb45319de8a0b435d2228ad9473abdeb062bf6620a9db",
@@ -46,17 +32,11 @@
     "0031-arm64-dts-qcom-kaanapali-CPU6-7-in-a-PSCI-cluster-do.patch": "e5f9ac398dc793d0d1b63a27ed434f4c69b4e44fd12ff38cbc92a9cd98ae0af5",
     "0032-drm-msm-dsi-phy-prepare-the-iface-clock-only-while-r.patch": "89fb07030a4521275968b8c89ed42036aed5cc719eb12e40d29a3292c9af99a8",
     "0033-power-supply-qcom_battmgr-let-the-host-set-the-USB-i.patch": "15d76e4beb9e0e67f8ac2989024f3762f042bfc3bd5b11dbf4664f19534a4915",
-    "0034-ASoC-qcom-sc8280xp-optional-S32_LE-on-MI2S-backends.patch": "0a0ea44be2cff7897885dd735a287b1059cbea87218e161db56342310a37a778",
+    "0034-ASoC-qcom-sc8280xp-optional-S32_LE-on-MI2S-backends.patch": "be5e84a21756d9ae140d8729a9d418460c080492ca08fe0153cf36f51de94dc0",
     "0035-ASoC-codecs-lpass-tx-macro-board-tuning-of-the-decim.patch": "a2c42b983342588110bd6797f668da4e22e16dd118d3552382ab51feba39e134",
-    "0036-usb-gadget-f_ncm-restart-the-TX-timer-if-the-TX-free.patch": "4d165a56683fb6d5792b2e3bafed1a3c622ee5044a049b37544ff469e9a36954",
-    "0037-ASoC-codecs-wcd939x-read-the-ADC-DMIC-switches-per-c.patch": "532cb19ba893beee58db7068c2e0e3ec4fa54b112308c5281f358ae6831f48bd",
     "0039-pmic5-gen4-adc-mailing-list-series-squashed.patch": "6f8b4db43443da586e7a9e903e578cfdb9c90c8249d72d687fcf692f216f01cf",
-    "0040-media-qcom-camss-kaanapali-v16-mailing-list-series-squashed.patch": "022134299180050cac348c86ac162c284428698479bf1035334afcf4f61b07c8",
-    "0041-media-i2c-s5kjn5-v4-mailing-list-series-squashed.patch": "e800e4554ddb6dd916a2b2f542987376579178459967bea50a7722438e98355f",
-    "0042-media-qcom-camss-Add-support-for-PHY-API-devices.patch": "7ee2ef5e09abcf35d5ce0fc3626d39e638fa61fc3690187e65055ff213291df1",
-    "0043-media-qcom-camss-Use-data-lanes-starting-at-1-for-ne.patch": "ed38f859a99a415864754790f5ce62cb694f652fb4ab532aa4ba31f4a6ce10ed",
-    "0044-pinctrl-qcom-kaanapali-add-the-I2C-strong-pull-up-bi.patch": "6b27df1a5ef5a3984e3ebd2cb418677d5cf6ff00e93ea308e7194a34c82261c3",
-    "0045-media-i2c-add-Samsung-S5KJNS-and-GalaxyCore-GC08A8-s.patch": "fdcb38768c250fb89cfb83e1889b489618a03553a153448eda4ab5aa4c6dbf1e",
+    "0040-media-qcom-camss-kaanapali-v16-mailing-list-series-squashed.patch": "25bb0fdab02bc2f46bd3a7250021d70772581ba2b7f8504e3910601019026b61",
+    "0045-media-i2c-add-Samsung-S5KJNS-and-GalaxyCore-GC08A8-s.patch": "262c85ad12119bdc5cd0e36c09b2672e93181fd2cbf035b27251dd44089c7537",
     "0046-clk-qcom-gdsc-keep-the-clock-controller-active-while.patch": "9bb2a14bb5459c3fb8698e03f5dde31be5674d826788b63e9cda0dd1ead6dcb6",
     "0047-media-i2c-dw9719-add-Giantec-GT9764-optional-vio-sup.patch": "a176107bcbe864d296d502c35cf6fb24604baba242e8553279cf045818ee638b",
     "0048-leds-rgb-add-Awinic-AW22127-driver.patch": "a7d3dffb6dae6a0d7a15490718458977e0d8a69897496aa2a041f7b3053d33b6",
@@ -67,11 +47,9 @@
     "0053-input-nt36536-make-the-pen-a-tablet-libinput-accepts.patch": "8b0e4c4efaaecc8c8e788c07b04fc9c80d5750c6c2ba53c4724a7b32a7e52290",
     "0054-arm64-dts-qcom-add-Lenovo-Legion-Tab-Y700-gen5-TB323.patch": "a8c0230b4c76497ccbd9bde1a662d88c22b68ce01264e3620fae8d9a46270a68",
     "0055-arm64-configs-add-the-baldur-config-fragments.patch": "ad5a02f65cb534fe9940b90aa3f77ac6dde318755125f91ba2c922bcc56e6386",
-    "0056-PCI-qcom-parse-iommu-map-with-the-target-iommu-cells.patch": "ab5de4888eaeef17e6bcaf2af657e2d40a3505590f00552e459fdeb30167f0a6",
     "0057-drm-msm-dp-retrain-the-link-on-a-quick-replug-while-.patch": "9649c3d9940a0dff594f870032ec4921c67f2675c3d4057e2ec61e9cfe9109f5",
     "0058-wifi-ath12k-don-t-wake-the-device-over-MHI-from-the-.patch": "e1c0e92d685b4eab6975434d3bf4e61f8bfce76d4f30200c9829c87d997fee82",
     "0059-clk-qcom-gcc-kaanapali-keep-the-USB-GDSCs-in-retenti.patch": "5b1e7c9ecc20d7144f60447f21a057a7e1d5960ae2e18888af450db48a1bcfda",
-    "0060-soc-qcom-pmic_glink_altmode-handle-notifications-on-.patch": "e0d41b43de28a1b5292e43975d6425c6f222dec83e4f648506e2d561c2d98af5",
     "0061-usb-typec-ucsi-run-connector-change-handling-on-the-.patch": "d56dd5766fa29a9f3b086619cbd4248ee2a5939e792ca1ed0457e79597965882",
     "0063-media-i2c-s5kjns-the-colour-filter-order-is-GRBG-not.patch": "873a6f4f757173d129001a0e06d033973ea99f9d9d162e69d20d7f32a84081be",
     "0064-arm64-dts-qcom-baldur-camera-orientation-and-rotatio.patch": "d861f43508423bc22def010412bac296946a18864c4f6848d24cde5f257c99e8",
@@ -79,48 +57,42 @@
     "0066-drm-panel-nt36523-baldur-CSOT-60-and-30-Hz-modes.patch": "41d9e5bb28f8772d99759c44eb127ced990318db319554239078dc512ea49336",
     "0072-clk-qcom-gcc-Set-FORCE_MEM_CORE_ON-FORCE_PERIPH_CORE.patch": "544092ad8ddcd01cb1a77c5f025c748f4dc1f9b2ac7714bc07bdf4ed824b7d50",
     "0073-clk-qcom-branch-Turn-off-a-branch-that-failed-to-ena.patch": "3a5923403a112fd358c66dc8ef2fbaec611bfccf414970b30bd1afa5c30d9520",
-    "0074-clk-qcom-Fix-camera-rivian-PLL-configuration-setting.patch": "cece4e2ff6b399ef4537fa96c8e1f54aa40e5189bca4f778250c4e0345f5a8b3",
     "0075-soc-qcom-apr-Register-the-GPR-callback-before-probin.patch": "254078b0be2a4fafb9faad034b0c61f4c157b6ad815c06f7e0545fed607ad82e",
-    "0076-ASoC-qcom-q6apm-Send-commands-from-the-APM-s-GPR-ser.patch": "a2ad4a083e555cd7bcc7b492e15c49c66c6796758df6b595074146a35fb5fb2d",
+    "0076-ASoC-qcom-q6apm-Send-commands-from-the-APM-s-GPR-ser.patch": "67c348ea456729b572b0f95d73e3461d05eab087414b09f87aa112c26e9345ec",
     "0077-arm64-dts-qcom-kaanapali-Advertise-a-1024-byte-GPR-i.patch": "79d4aab5ea4cdc9be5357bcf191b926910ea05ca3ab3058545c5e64d9b4ec429",
     "0078-arm64-dts-qcom-baldur-WCN7860-WAKE-is-active-low.patch": "887de4b5c27c101a4a2fc1d0c91de24011f4a5ec4204235d20d9455ec5031e82",
     "0079-drm-msm-dpu-keep-the-full-modeset-when-colour-manage.patch": "8d246df497d58c289966baee795e2e95531b48201c9fd81d4f5daca69743df9d",
-    "0080-Revert-drm-msm-adreno-A840-drop-IFPC-quirk-for-Infin.patch": "8f7e5c4abe7923c58d22aff3b73311c45180e941b7fd3fc79b9b40bc0ea82ac4",
     "0081-dt-bindings-display-msm-Add-INT2-GDSC-to-Kaanapali-D.patch": "13b935a8078915fdcf2d054655e253f07e8926e77d2bbedef35efef307ff6943",
     "0082-drm-msm-dpu-Attach-INT2-power-domain-alongside-MMCX-.patch": "601381c34ae6c0ee2bfa708337af25f68c0f4c925e658bf048f16cd1309f9017",
     "0083-arm64-dts-qcom-Add-INT2-GDSC-to-Kaanapali-DPU.patch": "9de0029dfb625d0cfec852b79d7dd5c9af3113688e3fc6aa066b21691f01fa8c",
     "0084-media-dt-bindings-qcom-kaanapali-iris-Add-kaanapali-.patch": "12c4fb1b80a7e34580a11ba341f48eb835ad5488c8bf53791e1bd565aa5ad30c",
     "0085-media-iris-add-AV1-decode-buffer-size-support-for-vp.patch": "16574150664b5a9bce3793b39f597d723f8259f6d0c71c419a56c40000d0007e",
-    "0086-media-iris-Add-platform-data-for-kaanapali.patch": "1f3b365e662c472cc2fea75831e1c331de4ede1d88fc9471cf015d598af1d592",
+    "0086-media-iris-Add-platform-data-for-kaanapali.patch": "5503207925e8c81379226e6214383cdee071000745415f44db664afed9156ab3",
     "0087-media-iris-add-iris4-specific-H265-line-buffer-calcu.patch": "76b6511386377d5ca12bd496bd2eb990a9d76e8214bb7df84fbc9c57062ad8a9",
     "0088-media-iris-Release-the-MVP-NoC-low-power-request-on-.patch": "8a506a98a671395e0df6f6b1ea9664bea339d42f7cbf63780603d3cdf62df441",
     "0089-arm64-dts-qcom-kaanapali-Add-iris-video-node.patch": "4685a36c167e1d12d4bccf64d5f9b828683e826ce75227bf5eae08d64baa4c8c",
-    "0090-media-iris-Fix-bus_info-prefix-in-VIDIOC_QUERYCAP.patch": "78b925b1f4546694f6256ab1cf158b12f817c9fe064240c841c0fa8b81cf6242",
     "0091-media-iris-fix-VPSS-line-buffer-width-and-height-ord.patch": "08cea84bc1a8bf2747f645140205567ea73b90f551550aef4aadcaf222d99c82",
     "0092-media-iris-fix-VPU4x-encoder-line-buffer-size-for-ro.patch": "8fa80d8ae62592caa85501936a3ce5a3e6e29eb54336eda26bcb7bba1913df4a",
-    "0093-media-iris-Only-allow-hierarchical-B-frames-on-kaana.patch": "29dc45b4eabf0c44cbb0cae2c63d8e984eb88673cbeb111e48f3bb1a44398c13",
+    "0093-media-iris-Only-allow-hierarchical-B-frames-on-kaana.patch": "c3e89da137b97753162b445707971a05bd0f521e5364545329c197a9fc23dd94",
     "0094-media-iris-Don-t-report-the-picture-state-on-decoder.patch": "86cfcbd0cf24fbecab358733dd07a00992732eeeac7a6e98780c3ec9b1515b34",
     "0095-arm64-dts-qcom-baldur-enable-the-iris-video-codec.patch": "ea202ed02a3e91939b313dcc1b74a75e4f48d30f1b3d76a320eeb49db94e2919",
-    "0096-phy-qcom-qmp-combo-Add-Kaanapali-USB3-DP-PHY.patch": "1e0e578ff21fb961e857c2f39ceb3d2b6a2786d3a4457013f91c0a7316a05568",
-    "0097-drm-msm-dpu-disable-the-slave-encoder-before-the-master.patch": "412d487ac73e0de4c99bf041e8576536f4a2c6baae64f165515e98a6ff0f764c",
+    "0096-phy-qcom-qmp-combo-Add-Kaanapali-USB3-DP-PHY.patch": "06388efa3b44f7b63d65d690be7bf81cc52bf5cfb98f25e00853c635112daa33",
     "0098-drm-msm-dp-hold-one-runtime-PM-reference-per-plugged.patch": "c40d7ae1222c1a857fa048d2d6580254c287dea1223c0dca1e1bd990234099d0",
     "0099-phy-qcom-qmp-combo-Drop-the-stale-err_disable_pipe_c.patch": "c38d35be6e577f86816edee8221faf8a1ad6d0aa10f57d08a635658e9ed4beb0",
-    "0100-phy-qcom-qmp-combo-Keep-the-DP-lanes-of-a-USB-capabl.patch": "bc25054239f26b93b4b9a8449cba1faa55b4f108e6e250c03c5a85e785f6eff0",
+    "0100-phy-qcom-qmp-combo-Keep-the-DP-lanes-of-a-USB-capabl.patch": "c02c82ae83d19b1876c57236611a7f3f1b8f99f2c70f4220158fa7c09364c30d",
     "0101-drm-msm-dp-check-the-PHY-power-on-and-DPCD-link-stat.patch": "7dcd497771e0649d7d6f6038f496f35c1e045eb56c8480c16c1c02e2d5ce0eb6",
     "0102-drm-msm-dp-reset-the-link-caps-on-every-DPCD-read.patch": "e8b2f54c35c9e80221fcb398bef1f7e6eae19977aba727f104b385ed4ab2476b",
     "0103-clk-qcom-gdsc-drop-the-controller-reference-only-if-.patch": "cac3ca5aa10714432a6e58d92ce1a209409eb0ad9f2e03934e0cab350dc097db",
     "0104-usb-dwc3-tell-xHCI-that-it-lost-its-state-when-the-c.patch": "241ae504c37a94423d7c03b2574eb3a77d4b9528978258dcedc6009fb1957f34",
-    "0105-drm-msm-dpu-compute-the-CRTC-bandwidth-from-the-stat.patch": "d308e4ba73faca7802147081045f1d484f6e04a2c83dc75e58b4aaa222c6f33b",
-    "0106-cpuidle-psci-domain-baldur-use-the-system-domain-sta.patch": "e5fe440e8cc5bdfbf2e2943bf24688e2b8159bae352e9e873bf9890b09108286",
+    "0106-cpuidle-psci-domain-baldur-use-the-system-domain-sta.patch": "d7de1453995ec1ef69e178a029df1de0c73d27d70b9a2f06b12a8cd46deee44a",
     "0107-power-supply-qcom_battmgr-fix-the-battery-current-si.patch": "0a838c98a286a5677d4ba76644d76e348ab69b2021fa3cd05bf9e89c0ae91a98",
     "0108-arm64-dts-qcom-baldur-throttle-on-the-board-temperat.patch": "13f0e85d57cb34394178bcbad9e510fbf8b957885a5aae404385bcbd494ec32e",
     "0109-drm-panel-nt36523-baldur-add-90-Hz-and-164-Hz-modes.patch": "f07f63856a202e8b48d421ff720bb675be821c9d06cabd87df211f6633982da3",
     "0110-drm-msm-dpu-baldur-lower-the-refresh-rate-in-the-ker.patch": "5000b52c101ab3d95a65f016fdf35c364377581029e73d6259b392aec4ab00e8",
-    "0111-media-iris-vpu4x-size-the-decoder-OPB-line-buffer-fo.patch": "6658d64632accd9e7023c63fb5fc6f7fd3faf57575c3e265659a77c64a6df946",
-    "0112-media-iris-don-t-wait-for-the-threaded-IRQ-handler-under-co.patch": "09cb4d1e2ba7c805314e25b49b8c285f648520389870e3bcaf701860701f561a",
-    "0113-wifi-ath12k-keep-the-rx-refill-ring-from-running-dry.patch": "b7e380ed216b2ebe94531e76c679c1f5164b579fcb60d5f0087a0482ecf0c9a9",
-    "0114-net-qrtr-announce-local-services-again-once-our-HELL.patch": "caf9d42e6df663d2904f6739d3691bac03de40486789f77a9c8f45112e84e9cd",
-    "0116-media-qcom-camss-hold-the-bandwidth-vote-while-TITAN_TOP-is.patch": "3b8ea94fd19e5fc565ed9a3c0033dd790bb44d65e3a066b19fb72e9ef2bdf1b7",
+    "0111-media-iris-vpu4x-size-the-decoder-OPB-line-buffer-fo.patch": "d207b8585fbe62266702460bc0e377eb3211d0a1155c6360f43e14886d37b53a",
+    "0112-media-iris-don-t-wait-for-the-threaded-IRQ-handler-under-co.patch": "d26823a5b665a2f68f7661c9c758cbd7b5be4d8f461a40dd4dcddd023ffe32d5",
+    "0113-wifi-ath12k-keep-the-rx-refill-ring-from-running-dry.patch": "1393545978273b187a9a7dfc0a781e5ee4df7d48631da86f893ea5a6ef04ec88",
+    "0116-media-qcom-camss-hold-the-bandwidth-vote-while-TITAN_TOP-is.patch": "c58747022aa77a545024075b2406639b5289f815f1046c1a3c3774849eb2d5ad",
     "0117-arm64-dts-qcom-kaanapali-add-CPU-capacity-dmips-mhz.patch": "cde3fbe0e37a205a072e8deabc641895ff4564fb6feadd2d5ebda5e76e31432e",
     "0118-cpuidle-psci-domain-add-allow_cluster_off-to-refuse-.patch": "cd890a6b3497f17e27f9e2c083405cabd34eb3588bda26e2f9bc2a65e0e176ed",
     "0119-arm64-dts-qcom-kaanapali-describe-the-UFS-MCQ-regist.patch": "28e15806d26509c58208bbf951c6b1364bc94fa3081c2d673e7a1d2360c02f63",
@@ -130,48 +102,37 @@
     "0123-PM-devfreq-Add-new-target_freq-attribute-flag-for-go.patch": "355c4dd2ff7a7db32b79fcede461c8044f9be49316d825adbb11b0d83e4f2564",
     "0124-PM-devfreq-Add-new-track_remote-flag-for-governors.patch": "b5f80c36ac1792c6e2ed6122be6a60d5648739f0b9d18fd866b334c76ef8012c",
     "0125-PM-devfreq-Add-a-governor-for-tracking-remote-device.patch": "aacfce78d0823416ee1f3c6285c664267ac06e87bad3f9125c785da40f305d2e",
-    "0126-PM-devfreq-Introduce-the-QCOM-SCMI-Memlat-devfreq-dr.patch": "04130953d6e121a05098d3fb08dfcd3ec59b850c1c9d0a9ecc14f958082e8739",
+    "0126-PM-devfreq-Introduce-the-QCOM-SCMI-Memlat-devfreq-dr.patch": "4691fcc2d53252800393b8d90124786d45a4328f07c8578594faec39463642f0",
     "0127-arm64-dts-qcom-kaanapali-Enable-LLCC-DDR-DDR_QOS-DVF.patch": "9adfa16d38f8f7691a14c4add579498fa668281b62f6bfeb2e329dcf94ea5f93",
     "0128-clk-qcom-gcc-kaanapali-Enable-FORCE_MEM_CORE_ON-for-.patch": "339344f78c87f8df900b7af79a6c96fd3d77bda85eba4f17f422bb475790399c",
-    "0129-scsi-ufs-core-Fix-a-deadlock-between-clock-scaling-a.patch": "b36fb8b36b0b0baf0c2c0c94ffd43ae62e5849ef7c6cca0f5d874d621c7a079b",
     "0130-Bluetooth-qca-check-the-device-address-on-every-setu.patch": "48c51137866a015bb78d4b5f4c85647b302bb62e490ea8ceeb2536069441024f",
     "0131-drm-msm-dpu-only-force-a-modeset-for-colour-manageme.patch": "2ced778647db0a8e0e0fa158fc4ec276142dde18bbc4fd3eee220700faa17f57",
     "0132-power-supply-qcom_battmgr-expose-the-charge-current-l.patch": "4d91da7fe124553f7e3e21d8b5245f5b9dfdd70f228f66cd960a28f2b2040ba6",
-    "0133-phy-qcom-qmp-combo-Leave-the-USB-PCS-alone-in-DP-onl.patch": "479f6b426bba70d149ce59dc8e6a6a83f9b1f465ff260480acdbef335c42c1c6",
-    "0134-usb-typec-mux-fsa4480-keep-the-USB-2.0-switch-on-in-.patch": "fbeb2dee06db7008d31e433457864e17027236348eaa2421d8c876889c30ddc3",
+    "0133-phy-qcom-qmp-combo-Leave-the-USB-PCS-alone-in-DP-onl.patch": "586ad510c9fec002577b5835d5ec71d9828c13f695a95656c6c3ce79d3692f86",
     "0137-drm-msm-dp-Don-t-redo-the-plug-handling-for-a-sink-t.patch": "819ebe5e8eb4019dd3fd6872c8a6be5c6831f2a8a79be7cb49f865b8ebc07038",
     "0138-arm64-dts-qcom-kaanapali-Mark-the-USB3-DP-PHY-as-a-T.patch": "939a0aefc12d2cd4b15b861421f202ec0161f18d4e08e47560c5facf83dd739f",
     "0139-arm64-dts-qcom-baldur-Four-lane-HBR3-DisplayPort.patch": "71840cf5f71c19fb9c786bd00eae42dacada4ce984d3caa76c1b7d175779e302",
-    "0141-scsi-ufs-qcom-Reprogram-ESI-after-a-host-controller-.patch": "032cb5247e104b7e6bc96fb4bb9016d7356228d6d630831c17388504dec0d748",
     "0142-drm-panel-nt36523-baldur-add-a-144-Hz-mode.patch": "cbd2e18aa32c711c7bc529966cffd504925ec4cd4fec8a794248e4a0424bf3c3",
     "0143-input-nt36536-accept-pen-report-format-0x02.patch": "548f89b3ad2ac757ea9ad697dec5785736e6ca711c179a4b8452a94bc155c17c",
     "0144-drm-panel-nt36523-baldur-report-the-panel-physical-size.patch": "57c3723e43a47e88fb2abddfc9cd5e73c582cb95134f8b524c9ff71bdfa0b326",
     "0145-input-nt36536-ignore-pen-ID-reports-and-reports-outs.patch": "b2b5cfdb8e1607009e59bf9ad20d6db2f50ed459785dae21f067ce3a363ef07f",
     "0146-input-nt36536-report-the-pen-pressure-range-0.4095.patch": "d6a9beb22c7d422b44cf9791a25aa5c05cbe54246ba29f74450a72e95860ce71",
-    "0147-usb-typec-ucsi-Leave-the-mux-to-the-altmode-driver-f.patch": "7353ccb93231c5ec11696614cff2b0b092bf5c95620cffe8d6f1014162808993",
     "0148-arm64-configs-baldur-drop-no_console_suspend-from-th.patch": "bd9ca58e00dadbfab13792aef4a0eea5d1924a33e71341751349dc187745d0a5",
-    "0150-drm-msm-dp-Track-the-PHY-power-and-link-clock-state.patch": "03f6d92dd65c8f0fe50c8d9185838501d8f792ce669d6a34a3bd034966ebe6c2",
+    "0150-drm-msm-dp-Track-the-PHY-power-and-link-clock-state.patch": "82f5beaf456a227ae471c714900478933840b7e0db4f24b061994b30147ede93",
     "0151-drm-msm-dp-Release-the-PHY-init-when-the-link-is-not.patch": "3c06f42319c69716876de7b894b545beb53558d89d30497e754b73380554cbe9",
     "0152-mmc-sd-Keep-the-card-when-its-extension-registers-fa.patch": "5fc19deafa742e073d8e29da79abc253ba9d500d9452e283444c334f8170a912",
     "0153-input-nt36536-report-the-pen-tilt-in-the-screen-s-ax.patch": "82e75995b4cb964c9456a31f21b8d4158b14552fc23381a7fbce12d65a64fde2",
     "0154-leds-rgb-aw22127-Add-color-effects-and-zones-set-the.patch": "fd6c7b935aff0cbc5c0f15bc7336c454f95a47ff48a97092571e2e11562a1496",
     "0155-drm-bridge-aux-hpd-bridge-replay-last-HPD-status-on-.patch": "38323f344cfe94c3e6d4376b18a6ddd295d713c85042406730f0b0f8cedadecb",
     "0156-arm64-configs-baldur-Build-the-Qualcomm-dwc3-glue-in.patch": "2778019d75138991e99793259149968f5f94defc9c1d1e3cc36f2a563355feba",
-    "0157-drm-connector-report-out-of-band-IRQ_HPD-events.patch": "8549a45a81e4692077e6aeddd9414adce6d6077a75f244908cab762144440f65",
-    "0158-drm-connector-pass-down-IRQ_HPD-to-the-drivers.patch": "add484e5b1920035d064d5714db6e4ce18e70ecab0fab82c8e24f05e0a533f59",
-    "0159-drm-bridge-pass-down-IRQ_HPD-to-the-drivers.patch": "b05ceb87e5be50789b89d29bd7bef3b935a980a1a31ec4bcc556a35b4a0d23ca",
-    "0160-drm-bridge-pass-extra-events-to-the-HPD-callback.patch": "0dc8f3332e6564a4e51d94dbacc0cc49a452300158702beae7895f7af4de81c1",
+    "0157-drm-connector-report-out-of-band-IRQ_HPD-events.patch": "23bb28c8bd67020b2a36416c19036582ac555524ddc5eb9400ae92506c74c484",
+    "0158-drm-connector-pass-down-IRQ_HPD-to-the-drivers.patch": "e1b85dac231ac60dfefc4c287d77cbb55551ab80029a992548d374f4d1954a0c",
+    "0159-drm-bridge-pass-down-IRQ_HPD-to-the-drivers.patch": "1ca96de17928a82391bc049e5e6fc6a8d37f6799441e794415f6435af1d1b360",
+    "0160-drm-bridge-pass-extra-events-to-the-HPD-callback.patch": "88f532e2cd88cca93b4eab62a0677e14c9c6d68b3d3045996eaf421577385e87",
     "0161-drm-bridge-aux-hpd-let-drivers-pass-IRQ_HPD-events.patch": "0519abf7a443f25158ff723693d05e5a577910ca448e4ebb061dba53d1fe60cf",
     "0162-drm-msm-dp-handle-the-IRQ_HPD-events-reported-by-USB.patch": "f9dbc5fa8c6002b4ad1e8767490b93a41cf77ead6014fcb62f0ca2ce0ee5adde",
     "0163-soc-qcom-pmic-glink-altmode-pass-down-HPD_IRQ-events.patch": "32da84b09c6c4fdd6e26f37dd689c1be1d27d0ae0ba0aed16a68a46bdee3f9e3",
     "0164-usb-typec-ucsi-huawei-gaokun-pass-down-HPD_IRQ-event.patch": "0803c0a9962191ad23cc281c6da966745333694075677b409e2e74169b7a28dc",
-    "0165-drm-msm-dp-move-link-level-teardown-from-display_dis.patch": "01eff33dd97102686dc3a0f0ff017d38d17d186ed6ac7d868496610d2f4239eb",
-    "0166-drm-msm-dp-Pass-panel-to-msm_dp_ctrl_config_msa.patch": "7272311fd8365041e1d62fd412f85a93183c63c0dc6b57f6f4f841bcfb61b8df",
-    "0167-drm-msm-dp-drop-redundant-config_ctrl_link-from-msm_.patch": "28336e830a02bce90bf0365f27c509d1c21729fb0755ab1fa86453484c70c910",
-    "0168-drm-msm-dp-introduce-stream_id-for-each-DP-panel.patch": "278cedf21a626f8f8feb9dc0641da361f479fe59d0f2139f28ee763d36e72ca7",
-    "0169-drm-msm-dp-add-support-for-programming-p1-p2-p3-regi.patch": "783b389d56543692f0187fa0b7fb920efecc600ec2cdf3d2e1c9f6c5c96ec562",
-    "0170-drm-msm-dp-add-MST-stream-register-definitions.patch": "9fcc82451eacdff1863c286e819435c79d64ff7d8a7eba205b1c63ad2d692d98",
-    "0171-drm-msm-dp-add-stream-aware-link-register-accessors.patch": "24b76e6baa5e379411b536a008efdc5d97a630a4b59554bc8f1b00aa498c3c7f",
     "0172-drm-msm-dp-skip-sink-requests-while-the-mainlink-clo.patch": "30c5f1d0a075800a0e477a8cc5d7a2d4305059c4e34710e13e417ce471d90ac6",
     "0173-drm-msm-dp-add-support-to-send-ACT-packets-for-MST.patch": "3a58da044b69e0382013eeb0532be167c8504ad7a7f915e40e394f6d7f4084b8",
     "0174-drm-msm-dp-add-support-to-enable-MST-in-mainlink-con.patch": "cfa51f141c4132552d04e88890ce7f0cf3ebdb7ccc440218ca19a75ac3e95956",
@@ -191,11 +152,11 @@
     "0188-drm-msm-dp-move-link-capabilities-to-dp_link.patch": "ce062fc1d762bc93b1ea6a21d66be428175bf285528c8a146295eca0fca5b7a0",
     "0189-drm-msm-dp-add-atomic-stream-handling-for-MST.patch": "cd671915f4b7090636d7003a6cf2126c9f9fd7cffd4f595d09253c6a5b0b2b0d",
     "0190-drm-bridge_connector-suppress-hotplug-for-IRQ_HPD-wi.patch": "385a5cb780bf9a6512c5ccdf80561e9fad9a8145ad652360e257ab522a38b240",
-    "0191-drm-bridge_connector-avoid-detect-based-HPD-notifica.patch": "f73f6c1f3010e1b611f8185fb20587d1a2a5e10e944249c439d58ed3c7de8350",
+    "0191-drm-bridge_connector-avoid-detect-based-HPD-notifica.patch": "affca1078f77ad6fae3d7959168531d6471bf1007568387d6f51a0be790c140d",
     "0192-drm-msm-dp-add-HPD-callback-for-dp-MST.patch": "2774a1741c5ee2b08a9947b0b665724e3cef81e6c0ef2af125209114ee89ef85",
     "0193-drm-msm-dp-wire-MST-helpers-into-atomic-check-and-co.patch": "c084269bfe78104e0db75e3b8d1f9118b76aa6721959678feabf8d26b7ef3af2",
     "0194-drm-msm-dp-mark-the-SST-bridge-disconnected-when-mst.patch": "ca5db2bb715e75b6cee7b93c86054557df168b10ec108dae2b6c0bfbc50d6b4f",
-    "0195-drm-msm-dp-enable-MST-on-capable-sinks.patch": "4e0123bc8cf8c4d0419bac6ba6960b1cb20cccb213c84751164a831e69a0a785",
+    "0195-drm-msm-dp-enable-MST-on-capable-sinks.patch": "c8a2bc2eff8a9cf35437d978107b7a7a4bd085da652d0f14eaa30cbb546288cc",
     "0196-drm-msm-dp-mark-the-SST-bridge-disconnected-when-an-.patch": "7c97b37d1ab2ac2510a06dc88186d48b63499b634aaf79d2c29d2a5e5672d6c1",
     "0197-drm-msm-dp-wake-threaded-handler-for-HPD-IRQs.patch": "02c00e370e20efb376c555ec6b70adf58db5a0d3899fd289462241676ec11d5f",
     "0198-drm-msm-dp-ignore-IRQ-HPD-latched-together-with-an-u.patch": "7853de820f7484ba7277332734b718105a11a6b743c40981a7a05c8fe270895e",
@@ -205,9 +166,8 @@
     "0202-drm-msm-dp-suspend-and-resume-the-MST-topology-acros.patch": "b05372e68cfa260d1b968ce76cde090cd1c96df4084679e7e405aea522cc4e59",
     "0203-drm-msm-dp-don-t-forward-PLL_UNLOCK_DET-to-the-AUX-i.patch": "d88608630530aeccc50e9cc5fdb7fee1dde2c7b83e633c41de4bc24f8b5f305e",
     "0205-drm-msm-dp-adapt-baldur-plug-tracking-and-failed-SST.patch": "e85eb5d9164f53ebd471745bf44a271a77ac27c0bc62a1f0c4ededd821e2fe8f",
-    "0206-media-iris-Fix-iova-allocation-from-restrict-region.patch": "b504fe3eed372b1173c4f3e24e8d1d87863f25d7a38b6810fe32d0e4816002c5",
     "0207-arm64-dts-qcom-kaanapali-lenovo-baldur-Add-DisplayPo.patch": "8326550d389fe943fa3ec00a22856abaadf160e76494ada8a772ffb9fcf8532e",
-    "0209-wifi-ath12k-Support-MAC-address-from-the-firmware-no.patch": "da66da79a40888017a6b0ab6f5bd1430e94eb82f8bc2dd3795a3f23eb2770463",
+    "0209-wifi-ath12k-Support-MAC-address-from-the-firmware-no.patch": "47d39cf50bbaa1426bcd193b377f267338b6c3ec86fb40a63578d3bb258e05a1",
     "0210-wifi-ath12k-baldur-take-the-permanent-MAC-address-fr.patch": "eea9e67251c4e1b636d79ec9234548da148fdc9ac7941639167e040d81a4c53a",
     "0211-usb-dwc3-qcom-Restore-UTMI-PIPE-clock-on-resume.patch": "251be7388aefebf53275091f4d93b6d9a40690c4caf0299b919c95cd10b7efe8",
     "0212-dt-bindings-usb-qcom-snps-dwc3-Add-mode-switch.patch": "dbfd9ace4d328ec3d19c8d43e5eb5f5d5dd051112d2a625b2dc33a5501174171",
@@ -229,12 +189,12 @@
     "0229-drm-msm-dpu-flush-a-shared-CTL-once-per-kickoff.patch": "b674baab54e2d9113626d06d099d16595eb7f397fd8ea6a91506fe232af591d8",
     "0230-arm64-dts-qcom-kaanapali-Mark-the-DCC-TPDM-as-failed.patch": "c4b6f8ef418ab91c6e68db0a7319a18c31f2d1c76e51e41388867ce90c5ea808",
     "0231-dt-bindings-phy-Add-PHY_TYPE_EUSB2-definition.patch": "8b10b84bbd6564327f78c64057c982e7c0bbec8cc7d498ad556aeda7ad1d23ec",
-    "0232-include-linux-phy-Add-phy-attribute-type-and-associa.patch": "13f7a9a34a9ad219c39d96a7b3e1ac556886810e74be3f3ea1f4a003777f36dd",
+    "0232-include-linux-phy-Add-phy-attribute-type-and-associa.patch": "f1a8585e28fe3b843bc7febb19f0c509bd943fe2ceed47e2b84b13aa4fa04be2",
     "0233-phy-snps-eusb2-Set-phy-type-to-EUSB2.patch": "804072466263746b2cc528f363a4f813d85657edf09afad5ecd91269c50a1ed8",
     "0234-phy-qcom-m31-eusb2-Set-phy-type-to-EUSB2.patch": "c519159e01e92159613c519f0da0d17d225edf201fc557864dd56a21a8efd016",
-    "0235-usb-dwc3-qcom-Modify-interrupt-handling-for-eUSB2-Ph.patch": "66862f64c21b9371163108b36b12b7f52c7646e4d57332d1791c30151e01f7bf",
+    "0235-usb-dwc3-qcom-Modify-interrupt-handling-for-eUSB2-Ph.patch": "80604f1a3aa685486822c2d94ce81456796ad65b7db3222d0ead06b77d1bcb02",
     "0236-arm64-dts-qcom-kaanapali-lenovo-baldur-Use-the-Gunya.patch": "04245fb6241195d310414d71fad923a39e082c2566d5c1fefc6ecbb5836e9b32",
-    "0237-virt-gunyah-Import-the-Gunyah-host-drivers-from-andr.patch": "9d48cc1b22008a0c6b0b72936d9608cac39c87a35c9d30a9f7eb32270bc7a6a2",
+    "0237-virt-gunyah-Import-the-Gunyah-host-drivers-from-andr.patch": "6451c425146cd653c6d64f4d2ca96921edc61bb42abb281ddfc9d1928048d19a",
     "0238-virt-gunyah-Allocate-the-page-and-mem-entry-arrays-o.patch": "dced1442cff539596af9d4856ac11af709867dbcf6f3f81a587cd50fae58a39d",
     "0239-virt-gunyah-Share-all-memory-up-front-for-VMs-whose-.patch": "8face6a6eff8ff399dfc5992e6d5e31bdc3944e98e6ce674a2ad0a93c04049ca",
     "0240-Input-aw86927-fix-AW8693x-AUTO_BST-bit-and-VBAT-mode.patch": "145a73d317ac35196dfa534dea39562b1b7031b39db743a29ed1aa14334ea4f6",
@@ -249,7 +209,11 @@
     "0249-media-i2c-s5kjns-limit-the-analogue-gain-to-64x.patch": "745e139010b4a14b43a0fe4429492dac2d298b73f527636fcc9d1f5d6aa38d0c",
     "0250-PM-devfreq-qcom-memlat-do-not-poll-the-CPUCP-votes-b.patch": "d7fe30f7860080f9788bd6a23725d520e5151f8c2c72bd9fb93189b7d515ac10",
     "0251-media-i2c-dw9719-restore-the-requested-focus-on-resume.patch": "316d3eacd6fa2655518ccabf98e7d4d96484dc2829b3effad2ea0fde129c0712",
-    "0252-media-i2c-dw9719-pause-before-the-last-GT9764-focus-step.patch": "9881d645fbec8fc78fa88b18f049841e999d25a196a130abb3c5b2d81472d469"
+    "0252-media-i2c-dw9719-pause-before-the-last-GT9764-focus-step.patch": "9881d645fbec8fc78fa88b18f049841e999d25a196a130abb3c5b2d81472d469",
+    "0255-media-iris-only-allocate-the-IBC-buffer-for-AV1-decode.patch": "495b0637789eaa038a79b248de39c1e1c3121aa5bfcd56f8cb7021ff8da97102",
+    "0256-media-iris-vpu4x-add-iris4-AV1-decoder-line-buffer-s.patch": "c087fc3d015efcd59b721704b9a273632a3e45bbaaa7b3ec73efbdd07c0a0cb3",
+    "0257-drm-msm-dsi-phy-program-PLL_SYSTEM_MUXES-on-the-first.patch": "d88765455c0c02076f0f33629d2fc7da06124460ffd3ef7f995e4f276eb14ae6",
+    "0258-wifi-ath12k-refresh-WCN7860-STA-after-5-GHz-power-change.patch": "ad1a20511a53e77a4e08ae7976218bd716584143422fe34e1cef57df4e899648"
   },
   "candidates": [
     {
@@ -258,14 +222,16 @@
       "sha256": "e24d05628c5c95da65351f2a00e8da8c826008b7bac4072c860f654ab73b2136",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "video/00y1-media-iris-decode-order-display-delay-and-deblock-controls.patch",
       "device": "not-tested",
       "author": "\"y700 workspace (from code002-2/sm8750-video-accel)\"",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations; context rebased onto v7.4 slice controls",
+      "local_sha256": "63fd38e51679727653ff1fdef3b4e903651f545cb6882eb8535890ed53a28e92",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "00y2",
@@ -273,14 +239,15 @@
       "sha256": "c61093b39362077532c1a97867e5a74879cee716f02fe4d68bb20269f7b4bfcd",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "power/00y2-power-supply-qcom_battmgr-status-power_now-and-charge-units-on-kaanapali.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "00y3",
@@ -288,14 +255,15 @@
       "sha256": "4eb4f6096f72d24877980354096565fe4249942e2c4d1a94a7425845866cc147",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "wifi/00y3-wifi-ath12k-wcn7860-no-mlo-unless-asked.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "00y4",
@@ -303,14 +271,15 @@
       "sha256": "1e146099ecc196c2073cbac47b9bc2f018b949d625e132fe8108bf641c8311f1",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "wifi/00y4-wifi-ath12k-wcn7860-5g-160-knob.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "00y5",
@@ -318,14 +287,15 @@
       "sha256": "5be201a5d0d93c53879b59c97f7218e5f70a83a57016679c4e55842b4a008d4b",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "wifi/00y5-wifi-ath12k-no-backup-beacon-miss-timer-for-stations.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "0540",
@@ -333,14 +303,15 @@
       "sha256": "2b09aa651fd5aaea6d8261442cc5b9b98e782fdac3d93b34a4c6c2bc4935479a",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "system/0540-arm64-signal-reapply-the-ssbs-policy-on-sigreturn-sm8850.patch",
       "device": "not-tested",
       "author": "Armada <noreply@armada.local>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "0620",
@@ -348,14 +319,15 @@
       "sha256": "eaac34f6919b11789ebe17eb71f5c0bdd397b94826d99e0df471f8d1dca6dcff",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "gpu/0620-drm-msm-a6xx-hfi-irq-clears-only-the-cm3-fault.patch",
       "device": "not-tested",
       "author": "gennro <gennro2004@gmail.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "0621",
@@ -363,14 +335,15 @@
       "sha256": "0d18e275638e466f0eab42a6b3cffeaf29aee6cb90740f5181042b7bb712a015",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "gpu/0621-drm-msm-a6xx-bound-the-gmu-wait-for-a-fault-devcoredump.patch",
       "device": "not-tested",
       "author": "gennro <gennro2004@gmail.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "0622",
@@ -378,14 +351,15 @@
       "sha256": "96056c654bf0dc9330f221d8799e0e1fa13648e2a8e122d4f690f46e39a734ed",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "gpu/0622-drm-msm-a6xx-mask-the-hfi-interrupt-before-booting-the-gmu.patch",
       "device": "not-tested",
       "author": "Armada <noreply@armada.local>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1030",
@@ -393,14 +367,15 @@
       "sha256": "5a3e5632207fe1e35674a7dbe4e259c5a0d3ab32ddb4e5d8767c6fd9f8998f92",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "video/1030-media-iris-send-the-stream-POC-type.patch",
       "device": "not-tested",
       "author": "Diogo Trindade <diogotr7@gmail.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1031",
@@ -408,14 +383,15 @@
       "sha256": "f5613fb36eacb36b605cb6a93fc0d0611d0db162502accc089b7720fef46c47a",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "video/1031-media-iris-stop-AV1-tier-overwriting-HEVC-tier.patch",
       "device": "not-tested",
       "author": "Diogo Trindade <diogotr7@gmail.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1032",
@@ -423,14 +399,15 @@
       "sha256": "f596368c4276b7d182fb4965bebbad22e7dd267106c834d2c5c0b35d370fda2f",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "video/1032-media-iris-send-the-decoder-the-colour-info-the-firmware-reported.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1033",
@@ -438,7 +415,7 @@
       "sha256": "a432874446b95344b12c54b055c964fa7b12fa6b99371bf579dbe97ed8ad410c",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "video/1033-media-iris-send-the-decoder-the-bitstream-resolution-the-firmware-reported.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
@@ -446,7 +423,8 @@
         "upstream-device-series",
         "patch:1032"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1041",
@@ -454,7 +432,7 @@
       "sha256": "0594e1a4392292e7429ebbb1b872d0fcec546cd55a213e8f82134cdd2f345390",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "device": "not-tested",
       "local_patch": "wifi/1041-ath12k-sta-ps-vif-cfg.patch",
       "local_sha256": "3057d092c1850f2cd18cccd5c24554bd383f815c9d9e4f57ec46a4f4ee069cf5",
@@ -469,7 +447,8 @@
         "Omit personal downstream MODULE_VERSION marker; functional changes unchanged"
       ],
       "decision": "Owner prioritizes power saving over potential throughput loss; enabled for testing, no measured gain or hardware validation",
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1042",
@@ -477,14 +456,15 @@
       "sha256": "b8563aed9f7790810bc47677ee53537d5d013081214f5fcb6362884bd5366d30",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "power/1042-memlat-android-tuning.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1043",
@@ -492,68 +472,16 @@
       "sha256": "297beb5aea59c01d46a7199ca28ae0efd89eea4738617980b58f5269b4389465",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "power/1043-cpuidle-psci-domain-allow_system_off.patch",
       "device": "not-tested",
       "author": "bobsixsixsix-boop <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
-    },
-    {
-      "id": "1046",
-      "path": "linux/kernel-y16/patches/1046-drm-msm-a6xx-honor-perfmode_bw-threshold-on-a8x.patch",
-      "sha256": "bed783ff07e4ad1a7ebaa0a2d9b566aa67e52e01611db1996c51d384067b0f55",
-      "enabled": true,
-      "status": "integrated-testing",
-      "build": "pending-t71-refresh",
-      "device": "not-tested",
-      "local_patch": "gpu/1046-drm-msm-a6xx-honor-perfmode_bw-threshold-on-a8x.patch",
-      "author": "Akhil P Oommen",
-      "license": "GPL-2.0-only",
-      "risk": "medium",
-      "validated": "2026-11-06",
-      "dependencies": [
-        "upstream-device-series"
-      ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
-    },
-    {
-      "id": "1047",
-      "path": "linux/kernel-y16/patches/1047-drm-msm-a6xx-fix-secondary-rail-vote-in-arc-votes.patch",
-      "sha256": "bc1181717ef829d440562e81c8e817fa591ef656597d0836c0b9404444689b67",
-      "enabled": true,
-      "status": "integrated-testing",
-      "build": "pending-t71-refresh",
-      "device": "not-tested",
-      "local_patch": "gpu/1047-drm-msm-a6xx-fix-secondary-rail-vote-in-arc-votes.patch",
-      "author": "Akhil P Oommen",
-      "license": "GPL-2.0-only",
-      "risk": "medium",
-      "validated": "2026-11-06",
-      "dependencies": [
-        "upstream-device-series"
-      ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
-    },
-    {
-      "id": "1048",
-      "path": "linux/kernel-y16/patches/1048-drm-msm-a6xx-fix-rpmh-dependency-votes.patch",
-      "sha256": "7c6962aa5a969d9c3e42993330141076d06eb172528528e893775bc1a661eeb9",
-      "enabled": true,
-      "status": "integrated-testing",
-      "build": "pending-t71-refresh",
-      "device": "not-tested",
-      "local_patch": "gpu/1048-drm-msm-a6xx-fix-rpmh-dependency-votes.patch",
-      "author": "Akhil P Oommen",
-      "license": "GPL-2.0-only",
-      "risk": "medium",
-      "validated": "2026-11-06",
-      "dependencies": [
-        "upstream-device-series"
-      ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations; Rebase on v7.4 system-domain quirk; retain its default runtime protection and new power-unknown handling.",
+      "local_sha256": "621faf2eaa13eadf83206ba8b04a5c8dace9a6f7f51ee41ff2d5c128c6bd6a1e",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1050",
@@ -561,14 +489,15 @@
       "sha256": "3c473f076216aa2066510390f43cc2c311f430d0f51e2613172184f310012232",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "gpu/1050-drm-msm-dpu-reject-undersized-gamma-lut.patch",
       "device": "not-tested",
       "author": "y700 workspace <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1051",
@@ -576,14 +505,15 @@
       "sha256": "84a19ac1a0c1d0d2a4984426808a9a1bdef7bcb5dd459adafc248d54fd1fa1c5",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "video/1051-media-iris-preserve-timestamps-on-error-buffers.patch",
       "device": "not-tested",
       "author": "Xilin Wu <sophon@radxa.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1052",
@@ -591,7 +521,7 @@
       "sha256": "6ef812c7ccd616caae2f50dc305537a41a225834c3e3fa2a584f8b8dfd6f2fd4",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "device": "not-tested",
       "local_patch": "video/1052-media-iris-recycle-decoder-buffers-for-non-display-pictures.patch",
       "author": "Xilin Wu",
@@ -601,7 +531,8 @@
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1053",
@@ -609,14 +540,15 @@
       "sha256": "b34192b7aed9168c0cf9e67094329de899ae41802bf2706ce715f66495b2ff11",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "device": "not-tested",
       "local_patch": "system/1053-soc-qcom-smp2p-reset-inbound-state-only-on-restart.patch",
       "author": "Armada <noreply@armada.local>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1054",
@@ -624,14 +556,15 @@
       "sha256": "7896671574942d4824042e4fb3f4acb8eae433fcfdda05ac79d208cd82ee5c51",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "system/1054-HID-uhid-read-the-output-queue-under-qlock.patch",
       "device": "not-tested",
       "author": "Armada <noreply@armada.local>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1055",
@@ -639,14 +572,15 @@
       "sha256": "bf8f943402ad49e6061c5dd82f0e4933a69ce0554b43c2ac9b249daa300d8516",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "wifi/1055-wifi-ath12k-fix-single-pdev-frequency-ranges.patch",
       "device": "not-tested",
       "author": "Shenghan Gao <gsh20040816@gmail.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1056",
@@ -654,29 +588,15 @@
       "sha256": "689c03fc331add20edeb755203cc9db7b4e50a90bdede96ed606b7c86fae0683",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "wifi/1056-arm64-dts-qcom-baldur-wifi-root-port-t-power-on-80us.patch",
       "device": "not-tested",
       "author": "y700 workspace <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
-    },
-    {
-      "id": "1057",
-      "path": "linux/kernel-y16/patches/1057-media-iris-vpu4x-size-the-AV1-line-buffer-for-10-bit-output.patch",
-      "sha256": "2f8c16f2d57bcddb4a5409f464fb2f037b8ecf2dcb0c7291a2072e803cbdc0c8",
-      "enabled": true,
-      "status": "integrated-testing",
-      "build": "pending-t71-refresh",
-      "device": "not-tested",
-      "local_patch": "video/1057-media-iris-vpu4x-size-the-AV1-line-buffer-for-10-bit-output.patch",
-      "author": "y700 workspace <304558835+bobsixsixsix-boop@users.noreply.github.com>",
-      "dependencies": [
-        "upstream-device-series"
-      ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1058",
@@ -684,14 +604,15 @@
       "sha256": "a3089e0043e4a3a4d890399d2f7b325a3851bb5f1072a366a5d9931f1cc6f1d4",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "local_patch": "system/1058-firmware-qcom-scm-disable-SDI-when-download-mode-is-switched-off.patch",
       "device": "not-tested",
       "author": "y700 workspace <304558835+bobsixsixsix-boop@users.noreply.github.com>",
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations"
+      "provenance": "Pinned downstream patch; headers retained verbatim except recorded adaptations",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
     },
     {
       "id": "1064",
@@ -700,7 +621,7 @@
       "sha256": "187308263775469f0990c37a90ffb83f83ae74beaed3522e2c74554ab731cff4",
       "enabled": true,
       "status": "integrated-testing",
-      "build": "pending-t71-refresh",
+      "build": "pending-t74-ci",
       "device": "not-tested",
       "local_patch": "video/1064-media-iris-cleanup-on-core-init-timeout.patch",
       "author": "y700 workspace <y700-kbuild@localhost>",
@@ -709,10 +630,11 @@
       "dependencies": [
         "upstream-device-series"
       ],
-      "provenance": "Pinned downstream y28 patch"
+      "provenance": "Pinned downstream y28 patch; Rebase on v7.4: preserve iris_session_init_caps before the completion reset and HFI init.",
+      "local_sha256": "9b3700f8da7e52cdce8e2e9276fd4a69071e350878fcbcdd6e1ec06289fb2491"
     }
   ],
-  "audited": "2026-12-23",
+  "audited": "2026-12-29",
   "previous_verified_build": {
     "project_commit": "10fa3f366f1be21aa6748f4616249496c1b20754",
     "upstream_commit": "2ba0908546b482792d3bf03a102799060b90553e",
@@ -724,9 +646,9 @@
   },
   "baseline_reference": {
     "repository": "joonhoekim/tb323fu-linux",
-    "release": "kernel-t72",
-    "source_commit": "cfc391e2307cacfe50f1e5250ca5c19d7ae57f7c",
-    "url": "https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t72",
+    "release": "kernel-t74",
+    "source_commit": "4224002df372aa4136b647a16d2a34522c04f0b2",
+    "url": "https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t74",
     "usage": "Upstream Image/modules/config reference; routine CI builds only san-flavored",
     "kernel_inputs_match_current_upstream": true
   },
@@ -743,11 +665,82 @@
     "result": "Owner reports successful tablet boot and working dual boot; no per-feature measurements claimed"
   },
   "latest_verified_custom_build": {
-    "project_commit": "60cced82d7f0809e499dc36426c300ab7ca6f371",
-    "ci_url": "https://github.com/zhujunsan/tb323fu-linux/actions/runs/48203378177",
+    "project_commit": "4dd7a5f4522833f18ef62210494a669c926257be",
+    "ci_url": "https://github.com/zhujunsan/tb323fu-linux/actions/runs/51225077359",
     "patch_count": 29,
     "kernel": "success",
     "device": "owner-tablet-booted",
-    "date": "2026-12-09"
-  }
+    "date": "2026-12-23"
+  },
+  "absorbed": [
+    {
+      "id": "1046",
+      "path": "linux/kernel-y16/patches/1046-drm-msm-a6xx-honor-perfmode_bw-threshold-on-a8x.patch",
+      "sha256": "bed783ff07e4ad1a7ebaa0a2d9b566aa67e52e01611db1996c51d384067b0f55",
+      "enabled": false,
+      "status": "absorbed",
+      "build": "pending-t71-refresh",
+      "device": "not-tested",
+      "author": "Akhil P Oommen",
+      "license": "GPL-2.0-only",
+      "risk": "medium",
+      "validated": "2026-11-06",
+      "dependencies": [
+        "upstream-device-series"
+      ],
+      "provenance": "v7.4 plus upstream t74 contains the exact hunk (git apply --reverse --check passed on ordered stack); drop duplicate.",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
+    },
+    {
+      "id": "1047",
+      "path": "linux/kernel-y16/patches/1047-drm-msm-a6xx-fix-secondary-rail-vote-in-arc-votes.patch",
+      "sha256": "bc1181717ef829d440562e81c8e817fa591ef656597d0836c0b9404444689b67",
+      "enabled": false,
+      "status": "absorbed",
+      "build": "pending-t71-refresh",
+      "device": "not-tested",
+      "author": "Akhil P Oommen",
+      "license": "GPL-2.0-only",
+      "risk": "medium",
+      "validated": "2026-11-06",
+      "dependencies": [
+        "upstream-device-series"
+      ],
+      "provenance": "v7.4 a6xx_gmu_rpmh_arc_votes_init selects secondary index using pri[pindex] through the refactored a6xx_gmu_rpmh_arc_index; same fix.",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
+    },
+    {
+      "id": "1048",
+      "path": "linux/kernel-y16/patches/1048-drm-msm-a6xx-fix-rpmh-dependency-votes.patch",
+      "sha256": "7c6962aa5a969d9c3e42993330141076d06eb172528528e893775bc1a661eeb9",
+      "enabled": false,
+      "status": "absorbed",
+      "build": "pending-t71-refresh",
+      "device": "not-tested",
+      "author": "Akhil P Oommen",
+      "license": "GPL-2.0-only",
+      "risk": "medium",
+      "validated": "2026-11-06",
+      "dependencies": [
+        "upstream-device-series"
+      ],
+      "provenance": "v7.4 a6xx_gmu_rpmh_votes_init already passes &gpu->pdev->dev to dep_votes_init; same fix.",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
+    },
+    {
+      "id": "1057",
+      "path": "linux/kernel-y16/patches/1057-media-iris-vpu4x-size-the-AV1-line-buffer-for-10-bit-output.patch",
+      "sha256": "2f8c16f2d57bcddb4a5409f464fb2f037b8ecf2dcb0c7291a2072e803cbdc0c8",
+      "enabled": false,
+      "status": "absorbed",
+      "build": "pending-t71-refresh",
+      "device": "not-tested",
+      "author": "y700 workspace <304558835+bobsixsixsix-boop@users.noreply.github.com>",
+      "dependencies": [
+        "upstream-device-series"
+      ],
+      "provenance": "Superseded by t74 upstream 0256 (Zeknes cc33757d498759e0db74f477ab132183a27488d2), Iris4 width/height tiered AV1 line buffer sizing; do not add duplicate 10-bit buffer formula. Device AV1 test pending.",
+      "source_commit": "39ac88f88dd395faebe05d7f27caf4d3b9d99f3b"
+    }
+  ]
 }

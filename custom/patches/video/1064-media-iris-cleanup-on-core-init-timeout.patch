@@ -15,15 +15,17 @@ decode permanently until reboot.
 Reinitialize core_init_done before iris_hfi_core_init(), tear down firmware,
 VPU power/IRQ, and HFI queues cleanly when iris_wait_for_system_response()
 fails, and also tear down if IRIS_CORE_ERROR is entered while hw_powered.
+
+Rebase on v7.4: preserve iris_session_init_caps before the completion reset and HFI init.
 ---
- drivers/media/platform/qcom/iris/iris_core.c | 28 +++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+ drivers/media/platform/qcom/iris/iris_core.c | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
-index 8f778d354..5c36c0f82 100644
+index 32b7639a4..6ba172227 100644
 --- a/drivers/media/platform/qcom/iris/iris_core.c
 +++ b/drivers/media/platform/qcom/iris/iris_core.c
-@@ -61,6 +61,15 @@ int iris_core_init(struct iris_core *core)
+@@ -63,6 +63,15 @@ int iris_core_init(struct iris_core *core)
  		ret = 0;
  		goto exit;
  	} else if (core->state == IRIS_CORE_ERROR) {
@@ -39,9 +41,9 @@ index 8f778d354..5c36c0f82 100644
  		ret = -EINVAL;
  		goto error;
  	}
-@@ -89,13 +98,29 @@ int iris_core_init(struct iris_core *core)
- 
+@@ -95,13 +104,29 @@ int iris_core_init(struct iris_core *core)
  	core->iris_firmware_data->init_hfi_ops(core);
+ 	iris_session_init_caps(core);
  
 +	reinit_completion(&core->core_init_done);
  	ret = iris_hfi_core_init(core);
@@ -70,5 +72,3 @@ index 8f778d354..5c36c0f82 100644
  
  error_unload_fw:
  	iris_fw_unload(core);
--- 
-2.43.0

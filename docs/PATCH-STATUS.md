@@ -1,5 +1,7 @@
 # Custom Ubuntu: P0 patch audit
 
+For the current t74 selection, see [2026-12-29 synchronization](UPSTREAM-SYNC-2026-12-29.md) and the source lock. The original P0 report below is historical.
+
 > Superseded for current selection by [0.2.0](CUSTOM-CHANGELOG.md), 2026-11-07:
 > all 28 pinned y16 patches are imported and selected for testing. The owner
 > reports that build 42163956147 (the previous five-patch batch) boots on the

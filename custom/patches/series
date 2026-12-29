@@ -14,9 +14,6 @@ video/1033-media-iris-send-the-decoder-the-bitstream-resolution-the-firmware-rep
 wifi/1041-ath12k-sta-ps-vif-cfg.patch
 power/1042-memlat-android-tuning.patch
 power/1043-cpuidle-psci-domain-allow_system_off.patch
-gpu/1046-drm-msm-a6xx-honor-perfmode_bw-threshold-on-a8x.patch
-gpu/1047-drm-msm-a6xx-fix-secondary-rail-vote-in-arc-votes.patch
-gpu/1048-drm-msm-a6xx-fix-rpmh-dependency-votes.patch
 gpu/1050-drm-msm-dpu-reject-undersized-gamma-lut.patch
 video/1051-media-iris-preserve-timestamps-on-error-buffers.patch
 video/1052-media-iris-recycle-decoder-buffers-for-non-display-pictures.patch
@@ -24,6 +21,5 @@ system/1053-soc-qcom-smp2p-reset-inbound-state-only-on-restart.patch
 system/1054-HID-uhid-read-the-output-queue-under-qlock.patch
 wifi/1055-wifi-ath12k-fix-single-pdev-frequency-ranges.patch
 wifi/1056-arm64-dts-qcom-baldur-wifi-root-port-t-power-on-80us.patch
-video/1057-media-iris-vpu4x-size-the-AV1-line-buffer-for-10-bit-output.patch
 system/1058-firmware-qcom-scm-disable-SDI-when-download-mode-is-switched-off.patch
 video/1064-media-iris-cleanup-on-core-init-timeout.patch

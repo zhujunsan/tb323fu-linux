@@ -26,6 +26,14 @@ kernel/initramfs/build.sh -k out -b /path/to/busybox-static -m mods/lib/modules/
 # or: -l initramfs.list and pass that to tools/build-boot.sh -i
 ```
 
+Linux 7.4 builds `scripts/gen_init_cpio` when `CONFIG_BLK_DEV_INITRD=y`. In the build directory
+passed to `-k`, `build.sh` looks for that executable first, then `usr/gen_init_cpio` for older kernels.
+If neither is executable, it uses `HOSTCC` (default `cc`) to compile `source/scripts/gen_init_cpio.c`
+or, on older trees, `source/usr/gen_init_cpio.c` into a temporary directory.
+
+Run [`kernel/initramfs/test-build-modules.sh`](test-build-modules.sh) to check both tool layouts,
+the source fallback and the module list with and without `-m`. It needs no kernel build or squashfs-tools.
+
 Nothing third-party is stored here:
 
 - **busybox**: a static aarch64 build, e.g. Debian's `busybox-static` (`/bin/busybox`). The tested one is BusyBox 1.36.1.
@@ -61,8 +69,9 @@ Nothing third-party is stored here:
 ### Kernel modules (shared)
 
 The image carries **all** modules of its kernel: `build.sh -m` puts the installed tree (`make modules_install
-INSTALL_MOD_STRIP=1`, the out-of-tree aw882xx driver in `extra/`, `depmod` run at build time, no `updates/`) into the
-cpio as one squashfs, `/lib/modules/<release>.sqfs` (xz, about 6 MB for some 750 modules). `init` mounts it on
+INSTALL_MOD_STRIP=1`, the out-of-tree aw882xx driver, `depmod` run at build time) into the cpio as one squashfs,
+`/lib/modules/<release>.sqfs`. Before packing, the builder checks that `modules.dep` lists `snd-soc-aw882xx.ko`
+and the file exists at the indexed path (usually in `extra/`). `init` mounts the squashfs on
 `/lib/modules/<release>` (loop device, read-only), loads the early modules from it by `modules.dep`, and before
 `switch_root` moves the mount to `lib/modules/<release>` **inside the chosen root** — resolved there, so a merged-`/usr`
 root gets it on `/usr/lib/modules/<release>` and NixOS (no `/lib`) on a new `/lib/modules/<release>`. After boot:
@@ -70,7 +79,7 @@ root gets it on `/usr/lib/modules/<release>` and NixOS (no `/lib`) on a new `/li
 ```
 $ findmnt /lib/modules/$(uname -r)
 TARGET                                 SOURCE     FSTYPE   OPTIONS
-/usr/lib/modules/7.3.0-tb323fu-tNN /dev/loop0 squashfs ro,relatime,errors=continue
+/usr/lib/modules/7.4.0-tb323fu-tNN /dev/loop0 squashfs ro,relatime,errors=continue
 ```
 
 So every root runs exactly the modules of the kernel that booted, nothing is installed into the roots, and a kernel

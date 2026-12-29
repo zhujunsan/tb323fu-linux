@@ -1,14 +1,14 @@
 {
-  "version": "0.9.0",
-  "upstream_kernel": "t72",
+  "version": "0.10.0",
+  "upstream_kernel": "t74",
   "changes": [
-    "合入上游 kernel-t72，保留 San 的 29 个定制补丁。DisplayPort MST 更新至 v10，调整扩展坞热插拔和链路清理。",
-    "默认停止每 2 毫秒轮询 CPUCP 的内存频率投票，减少空闲时的中断和唤醒。",
-    "后置相机模拟增益上限调整为 64 倍，恢复时重新应用对焦位置，调整 GT9764 末步时序。"
+    "同步上游 kernel-t74（Linux 7.4），新增 Wi-Fi 5 GHz 功率切换接收修复、双 DSI PLL 首次启用和 Iris4 AV1 解码修复。",
+    "保留 25 个 San 定制补丁，调整 00y1、1043、1064 的 v7.4 上下文；1046/1047/1048 已被内核实现覆盖，1057 由上游 0256 的 Iris4 AV1 buffer 方案替代。",
+    "同步 Helper 0.4.15：保留 San 内核版本识别回归，改进充电限制、诊断、息屏双击唤醒和自动旋转。",
+    "适配 v7.4 Rust Binder 和 gen_init_cpio 路径，保留回退安装流程。"
   ],
   "known_issues": [
-    "MST v10 的双外屏、4K 和音频尚待验证，部分 USB 设备可能在首次唤醒时重新连接。",
-    "以 microSD 为根分区时，发布镜像仍无法开启可选的 202 MHz 校准。"
+    "尚未完成本机 AV1 10-bit、睡眠唤醒、MST、相机及功耗回归；下游 1065 依赖独有 idle-refresh policy 3，暂不移植；其 DT2W 实现与上游重叠。"
   ],
-  "device_validation": "本版尚未在 San 平板实测启动、待机功耗、相机和扩展坞。"
+  "device_validation": "候选版本：完整上游与 25 个 San 补丁顺序应用通过；CI、实机启动和功能验证待完成。"
 }

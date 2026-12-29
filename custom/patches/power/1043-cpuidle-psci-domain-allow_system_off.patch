@@ -136,12 +136,14 @@ pm_genpd_init(), which rejects an always-on domain that starts off
 moves past v7.3.
 
 Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+Rebase on v7.4 system-domain quirk; retain its default runtime protection and new power-unknown handling.
 ---
- drivers/cpuidle/cpuidle-psci-domain.c | 99 ++++++++++++++++++++++++++-
- 1 file changed, 97 insertions(+), 2 deletions(-)
+ drivers/cpuidle/cpuidle-psci-domain.c | 92 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 91 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/cpuidle/cpuidle-psci-domain.c b/drivers/cpuidle/cpuidle-psci-domain.c
-index a0979f829..f76238360 100644
+index 9d9c94731..06c11c7de 100644
 --- a/drivers/cpuidle/cpuidle-psci-domain.c
 +++ b/drivers/cpuidle/cpuidle-psci-domain.c
 @@ -37,6 +37,87 @@ module_param(allow_cluster_off, bool, 0644);
@@ -232,24 +234,16 @@ index a0979f829..f76238360 100644
  static bool psci_pd_is_cluster(struct generic_pm_domain *pd)
  {
  	struct gpd_link *link;
-@@ -94,8 +175,15 @@ static int psci_pd_init(struct device_node *np, bool use_osi)
- 		if (IS_ENABLED(CONFIG_PREEMPT_RT))
+@@ -96,6 +177,8 @@ static int psci_pd_init(struct device_node *np, bool use_osi)
+ 		    of_node_name_eq(np, "power-domain-system")) {
+ 			/* Keep the system domain on except during system suspend. */
  			pd->flags |= GENPD_FLAG_RPM_ALWAYS_ON;
- 		if (of_machine_is_compatible("lenovo,baldur") &&
--		    of_node_name_eq(np, "power-domain-system"))
-+		    of_node_name_eq(np, "power-domain-system")) {
- 			pd->flags |= GENPD_FLAG_RPM_ALWAYS_ON;
-+			/*
-+			 * 1043: remembered for allow_system_off; a command-line
-+			 * allow_system_off=1 takes effect here.
-+			 */
 +			psci_system_pd = pd;
 +			psci_system_pd_apply();
-+		}
- 	} else {
- 		pd->flags |= GENPD_FLAG_ALWAYS_ON;
- 	}
-@@ -114,6 +202,8 @@ static int psci_pd_init(struct device_node *np, bool use_osi)
+ 		} else {
+ 			pd->flags |= GENPD_FLAG_POWER_UNKNOWN;
+ 			pd->state_idx = pd->state_count ? pd->state_count - 1 : 0;
+@@ -119,6 +202,8 @@ static int psci_pd_init(struct device_node *np, bool use_osi)
  	pd_provider->node = of_node_get(np);
  	list_add(&pd_provider->link, &psci_pd_providers);
  
@@ -258,7 +252,7 @@ index a0979f829..f76238360 100644
  	pr_debug("init PM domain %s\n", pd->name);
  	return 0;
  
-@@ -122,6 +212,8 @@ static int psci_pd_init(struct device_node *np, bool use_osi)
+@@ -127,6 +212,8 @@ static int psci_pd_init(struct device_node *np, bool use_osi)
  free_pd_prov:
  	kfree(pd_provider);
  free_pd:
@@ -267,7 +261,7 @@ index a0979f829..f76238360 100644
  	dt_idle_pd_free(pd);
  out:
  	pr_err("failed to init PM domain ret=%d %pOF\n", ret, np);
-@@ -138,8 +230,11 @@ static void psci_pd_remove(void)
+@@ -143,8 +230,11 @@ static void psci_pd_remove(void)
  		of_genpd_del_provider(pd_provider->node);
  
  		genpd = of_genpd_remove_last(pd_provider->node);
@@ -280,6 +274,3 @@ index a0979f829..f76238360 100644
  
  		of_node_put(pd_provider->node);
  		list_del(&pd_provider->link);
--- 
-2.53.0
-

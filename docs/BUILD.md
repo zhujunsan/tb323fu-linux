@@ -1,7 +1,9 @@
 # Custom kernel builds
 
 The initial build runs on a native ARM64 Linux host (Ubuntu 24.04), with Clang/
-LLVM 18 and GCC for the static initramfs helpers. Ubuntu's build-host version
+LLVM 18 and GCC for the static initramfs helpers. Linux v7.4 requires Rust
+for Binder; the dependency script installs Rust 1.99.1 with rust-src/rustfmt,
+bindgen 0.72.1 and libclang 18. The build asserts Rust Binder is enabled. Ubuntu's build-host version
 does not determine the device root filesystem version (target: Ubuntu 26.04).
 On macOS, use CI first; a Linux ARM64 Docker VM can later run the same scripts.
 No local container engine is started by these scripts.
@@ -21,7 +23,7 @@ bash custom-build/scripts/build-kernel.sh san-flavored
 # Optional: investigate our toolchain against the original upstream tree.
 bash custom-build/scripts/build-kernel.sh baseline
 # Separate fresh directory per selection. The default builds the complete custom stack.
-BUILD_WORK=/absolute/path/gpu-only PATCH_IDS=1046,1047,1048 bash custom-build/scripts/build-kernel.sh san-flavored
+BUILD_WORK=/absolute/path/gpu-only PATCH_IDS=0620,0621,0622 bash custom-build/scripts/build-kernel.sh san-flavored
 BUILD_WORK=/absolute/path/video-only PATCH_IDS=1052 bash custom-build/scripts/build-kernel.sh san-flavored
 ```
 
@@ -54,14 +56,13 @@ baseline already passed our initial toolchain validation; upstream releases can
 also be used as control artifacts after recording their source/config versions.
 Do not assume the latest release represents current upstream main. Use the local
 `baseline` build above for toolchain changes or regression investigations.
-The default batch enables all 28 pinned y16 patches and the three selected y28
-patches. Double-tap-to-wake is available as an opt-in runtime feature. The y17 initramfs
+The t74 batch retains 25 custom patches; absorbed GPU fixes 1046–1048 and
+AV1 patch 1057 are now supplied by the base/upstream series. Double-tap-to-wake is available as an opt-in runtime feature. The y17 initramfs
 fsck behavior is not part of this kernel patch stack. The deep system-domain
 power-off parameter remains disabled by default. Actual power/throughput impact
-is unmeasured. To reproduce the old five-patch selection, set
-`PATCH_IDS=1041,1046,1047,1048,1052`. Set
-`PATCH_IDS=1046,1047,1048,1052` for a no-Wi-Fi-patch comparison build in a fresh
-work directory.
+is unmeasured. On t74 use `PATCH_IDS=1041,1052` for the remaining parts of the old five-patch
+selection, or `PATCH_IDS=1052` for a no-Wi-Fi-patch comparison in a fresh
+work directory. Use the old release tree to reproduce its exact historical series.
 
 Every push to `san-flavored` starts CI. A successful audit and kernel build
 publish a GitHub release with verified assets and links to the commit and CI run.

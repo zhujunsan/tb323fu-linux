@@ -1,5 +1,14 @@
 # san-flavored kernel versions
 
+## 0.10.0 (2026-12-29)
+
+Merges [kernel-t74](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t74)
+and Helper 0.4.15, with 201 upstream patches on Linux v7.4. Retains 25 San
+patches; rebases 00y1, 1043 and 1064, absorbs 1046/1047/1048 and supersedes
+1057 with upstream Iris4 patch 0256. See [synchronization review](UPSTREAM-SYNC-2026-12-29.md).
+The patch stack and local source, Helper and packaging tests pass; CI build
+and tablet validation are pending.
+
 ## 0.9.0 (2026-12-23)
 
 [Kernel t72](https://github.com/joonhoekim/tb323fu-linux/releases/tag/kernel-t72)

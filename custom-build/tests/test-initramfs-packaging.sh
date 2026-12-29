@@ -6,9 +6,9 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/kout/usr" "$work/modules/7.3.0-packaging-test"
+mkdir -p "$work/kout/scripts" "$work/modules/7.3.0-packaging-test"
 moddir=$work/modules/7.3.0-packaging-test
-for name in qcom_pil_info qcom_common qcom_sysmon qcom_q6v5 qcom_q6v5_pas nt36536_ts; do
+for name in qcom_pil_info qcom_common qcom_sysmon qcom_q6v5 qcom_q6v5_pas nt36536_ts snd-soc-aw882xx; do
   printf 'packaging fixture, not a real module\n' > "$moddir/$name.ko"
   printf '%s.ko:\n' "$name" >> "$moddir/modules.dep"
 done
@@ -18,12 +18,12 @@ python3 - "$repo/custom/manifests/sources.json" "$work/gen_init_cpio.c" <<'PY'
 import json, pathlib, sys, urllib.request
 commit = json.loads(pathlib.Path(sys.argv[1]).read_text())['linux']['commit']
 with urllib.request.urlopen(
-    f'https://raw.githubusercontent.com/torvalds/linux/{commit}/usr/gen_init_cpio.c',
+    f'https://raw.githubusercontent.com/torvalds/linux/{commit}/scripts/gen_init_cpio.c',
     timeout=90,
 ) as response:
     pathlib.Path(sys.argv[2]).write_bytes(response.read())
 PY
-cc -O2 -o "$work/kout/usr/gen_init_cpio" "$work/gen_init_cpio.c"
+cc -O2 -o "$work/kout/scripts/gen_init_cpio" "$work/gen_init_cpio.c"
 args=(-k "$work/kout" -b /bin/busybox -m "$moddir" -c gcc)
 export SOURCE_DATE_EPOCH=1700000000
 if bash "$repo/kernel/initramfs/build.sh" "${args[@]}" "$work/broken.cpio.gz" > "$work/broken.log" 2>&1; then
